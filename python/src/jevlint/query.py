@@ -97,15 +97,23 @@ class ReviewedQuestion:
         phrases = Text.list('words.catch_all_phrases')
 
         for _, description in self.entries():
-            if not isinstance(description, str):
+            if not isinstance(description, (str, dict, list)):
                 continue
 
-            text = description.lower()
+            text = (description if isinstance(description, str) else Json.inline(description)).lower()
 
             if any(phrase in text for phrase in phrases):
                 return True
 
         return False
+
+    def is_box(self) -> bool:
+        """
+        Whether this asks where something is in an image, which Jev answers from
+        1.14 on. It is not one of the primitives, because no check that asks Jev
+        was measured on one.
+        """
+        return self.type == 'box'
 
     def is_known_type(self) -> bool:
         return self.type in PRIMITIVES
@@ -209,6 +217,12 @@ class Query:
         model = data.get('model')
 
         return Query(state, reviewed, model if isinstance(model, str) else None, source, data)
+
+    def has_assets(self) -> bool:
+        """Whether the request carries images, which only their placeholders stand for in the state."""
+        assets = self.raw.get('assets')
+
+        return isinstance(assets, (dict, list)) and len(assets) > 0
 
     def has_state(self) -> bool:
         if self.state is None or self.state == '':

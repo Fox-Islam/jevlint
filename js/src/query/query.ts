@@ -92,6 +92,13 @@ export class Query {
         );
     }
 
+    /** Whether the request carries images, which only their placeholders stand for in the state */
+    hasAssets(): boolean {
+        const assets = this.raw['assets'];
+
+        return typeof assets === 'object' && assets !== null && Object.keys(assets).length > 0;
+    }
+
     hasState(): boolean {
         if (this.state === null || this.state === '') {
             return false;

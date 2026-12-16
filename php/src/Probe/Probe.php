@@ -66,6 +66,10 @@ final class Probe
             throw new JevLintException(Text::of('probe.needs_state'));
         }
 
+        if ($query->hasAssets()) {
+            throw new JevLintException(Text::of('probe.has_images'));
+        }
+
         $probes = [];
         $unsendable = [];
 

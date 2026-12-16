@@ -62,15 +62,25 @@ final class SelfTestCommand
             ]));
         }
 
-        $scores = (new SelfTest($catalogue, ClientFactory::make(
+        $selfTest = new SelfTest($catalogue, ClientFactory::make(
             model: $args->value('model'),
             openRouter: $args->flag('openrouter'),
-        )))->run($only);
+        ));
+        $scores = $selfTest->run($only);
 
         if ($args->value('format') === 'json') {
             $output->line(Json::encode(array_map(static fn (CheckScore $s): array => $s->toArray(), $scores)));
         } else {
             $output->write((new SelfTestFormatter($output->colour()))->format($scores));
+        }
+
+        // `errored` in the table says a call was lost and not why. An expired key
+        // fails every one of them with the same sentence.
+        if ($selfTest->failures !== []) {
+            $output->error(Text::of('self_test.calls_failed', [
+                'count' => count($selfTest->failures),
+                'detail' => $selfTest->failures[0],
+            ]));
         }
 
         // A model check with no fixture is scored by nothing and would leave

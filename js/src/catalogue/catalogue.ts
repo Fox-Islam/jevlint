@@ -174,14 +174,14 @@ export class Catalogue {
         // `applies_to` is matched against a question's type, so a primitive that
         // does not exist narrows the check to nothing.
         for (const check of checks) {
-            const allowed: string[] = [...PRIMITIVES, '*'];
+            const allowed: string[] = [...PRIMITIVES, 'box', '*'];
             const unknown = check.appliesTo.filter((primitive) => !allowed.includes(primitive));
 
             if (unknown.length > 0) {
                 throw JevLintError.of(JevLintError.CATALOGUE, Text.of('catalogue.unknown_primitive', {
                     id: check.id,
                     primitive: unknown[0] ?? '',
-                    primitives: PRIMITIVES.join(', '),
+                    primitives: [...PRIMITIVES, 'box'].join(', '),
                 }));
             }
         }

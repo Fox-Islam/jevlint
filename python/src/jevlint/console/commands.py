@@ -308,15 +308,24 @@ class SelfTestCommand:
                 'count': len(static_checks),
             }))
 
-        scores = SelfTest(catalogue, ClientFactory.make(
+        self_test = SelfTest(catalogue, ClientFactory.make(
             args.value('model'),
             args.flag('openrouter'),
-        )).run(only)
+        ))
+        scores = self_test.run(only)
 
         if args.value('format') == 'json':
             output.line(Json.encode([score.to_dict() for score in scores]))
         else:
             output.write(SelfTestFormatter(output.colour()).format(scores))
+
+        # `errored` in the table says a call was lost and not why. An expired key
+        # fails every one of them with the same sentence.
+        if len(self_test.failures) > 0:
+            output.error(Text.of('self_test.calls_failed', {
+                'count': len(self_test.failures),
+                'detail': self_test.failures[0],
+            }))
 
         # A model check with no fixture is scored by nothing and would leave the
         # run reporting `0 of 0 checks separate their own examples`, which a

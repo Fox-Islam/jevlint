@@ -1,5 +1,5 @@
 import { Catalogue } from '../catalogue/catalogue.js';
-import { Check } from '../catalogue/check.js';
+import { Check, compareVersions } from '../catalogue/check.js';
 import { JevLintError } from '../exceptions/jevLintError.js';
 import { Text } from '../i18n/text.js';
 import type { Query } from '../query/query.js';
@@ -22,6 +22,9 @@ import { entriesOf, keysOf, ordered } from '../support/ordered.js';
  */
 /** What the API takes, as `Too many choices. Must have at most 255 choices.` on a 400 */
 const MOST_OPTIONS = 255;
+
+/** The first Jev version that answers a `box` question */
+const FIRST_WITH_BOX = '1.14';
 
 /** The largest number a JavaScript object treats as an array index */
 const LARGEST_INDEX = 4294967294;
@@ -60,7 +63,7 @@ export class StaticLinter {
         this.queryRules(query, report);
 
         for (const question of query.questions) {
-            this.questionRules(question, report);
+            this.questionRules(question, query.hasAssets(), report);
         }
     }
 
@@ -120,9 +123,10 @@ export class StaticLinter {
         }
 
         // A request naming no build at all makes no claim about one, and the
-        // report names the build it ran against. An alias claims a build and
-        // resolves to a different one the day a newer lands.
-        if (typeof query.model === 'string' && !/^jev-\d+(?:\.\d+)*$/.test(query.model)) {
+        // report names the build it ran against. An alias moves the day a newer
+        // build lands. TypeSafe names a build `jev-1.13.0` and OpenRouter names the
+        // same one `typesafe/jev-1.13`, and neither takes the other's form.
+        if (typeof query.model === 'string' && !/^(?:jev-\d+\.\d+\.\d+|typesafe\/jev-\d+\.\d+)$/.test(query.model)) {
             this.raise(
                 'query.floatingModel',
                 'query',
@@ -131,7 +135,7 @@ export class StaticLinter {
             );
         }
 
-        const extra = keysOf(query.raw).filter((key) => !['state', 'questions', 'model'].includes(key));
+        const extra = keysOf(query.raw).filter((key) => !['state', 'questions', 'model', 'assets'].includes(key));
 
         if (extra.length > 0) {
             // The keys as pointers, not only inside the sentence. An error whose
@@ -164,8 +168,10 @@ export class StaticLinter {
         }
     }
 
-    private questionRules(question: ReviewedQuestion, report: Report): void {
-        if (!question.isKnownType()) {
+    private questionRules(question: ReviewedQuestion, hasImages: boolean, report: Report): void {
+        const box = question.isBox() && compareVersions(this.catalogue.jev, FIRST_WITH_BOX) >= 0;
+
+        if (!question.isKnownType() && !box) {
             this.raise('question.unknownType', question.id, report, Text.of('evidence.found_quoted', { what: question.type }));
 
             return;
@@ -188,6 +194,17 @@ export class StaticLinter {
                     Patch.LOSSLESS,
                 ),
             );
+        }
+
+        // A box takes no criteria, and its instructions name a thing to find
+        // instead of asking, so none of the rules below are about one.
+        if (box) {
+            // Every image is listed in `assets`, whichever string refers to it.
+            if (!hasImages) {
+                this.raise('box.noImage', question.id, report);
+            }
+
+            return;
         }
 
         // `criteria` present but neither a list nor a map: a comma-separated
@@ -329,7 +346,7 @@ export class StaticLinter {
 
         const notText = entries
             .map(([, value]) => value)
-            .filter((value) => value !== null && typeof value !== 'string');
+            .filter((value) => value !== null && typeof value !== 'string' && typeof value !== 'object');
 
         if (notText.length > 0) {
             this.raise(
@@ -391,20 +408,6 @@ export class StaticLinter {
             return;
         }
 
-        const values = question.entries().map(([, value]) => value);
-        const structured = values.filter((value) => typeof value === 'object' && value !== null);
-
-        if (structured.length > 0) {
-            this.raise(
-                'score.levelsNotText',
-                question.id,
-                report,
-                Text.of('evidence.found', { what: Json.inline(structured[0]) }),
-            );
-
-            return;
-        }
-
         if (!Array.isArray(criteria)) {
             const entries = question.entries();
 
@@ -461,7 +464,7 @@ export class StaticLinter {
         }
 
         const wordless = levels.filter(
-            (level) => (typeof level !== 'object' || level === null) && !/\p{L}/u.test(scalar(level)),
+            (level) => typeof level !== 'object' && !/\p{L}/u.test(scalar(level)),
         );
 
         if (wordless.length === levels.length) {
@@ -470,6 +473,19 @@ export class StaticLinter {
                 question.id,
                 report,
                 Text.of('evidence.levels', { levels: levels.map(scalar).join(', ') }),
+            );
+
+            return;
+        }
+
+        const notText = levels.filter((level) => level === null || (typeof level !== 'string' && typeof level !== 'object'));
+
+        if (notText.length > 0) {
+            this.raise(
+                'score.levelsNotText',
+                question.id,
+                report,
+                Text.of('evidence.found', { what: Json.inline(notText[0]) }),
             );
         }
     }

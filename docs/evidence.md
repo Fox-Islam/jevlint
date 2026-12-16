@@ -7,11 +7,12 @@ table is what `jevlint self-test` prints. The readings behind a run are not comm
 reproducing a table means paying for the calls again and getting numbers that differ by the
 model's own jitter.
 
-The calls go to `jev-latest`, which is what the SDK sends when nothing pins a build, while the
-catalogue is written for `jev-1.13`. Running the whole self-test against that build instead -
+Except where a build is named, the calls went to `jev-latest` while it answered as `jev-1.13.0`.
+[On newer Jev builds](#on-newer-jev-builds) has what changed on the builds after it.
+Running the whole self-test against a pinned 1.13 in September 2026 -
 `jevlint self-test --openrouter --model=typesafe/jev-1.13` - moved 112 paired readings by a median
 of 0.000 and at most 0.07, changed no verdict, and moved no span by more than 0.04, which is
-inside the repeat spread. On this workload the two are the same build.
+inside the repeat spread.
 
 [README.md](../README.md#is-it-any-good) has the summary. [behaviour.md](behaviour.md) has what the
 tool does on itself. This is the per-check evidence behind both.
@@ -30,7 +31,8 @@ one in a support-desk domain and one in a parcel-delivery domain, so a wording t
 onto the subject instead of the defect shows up as a set it cannot separate. The table reports
 whichever set the check does worse on. It is one `jevlint self-test` run, on 2026-09-23, except
 the `choice/label-contradicts-description` row, which comes from a whole-catalogue run on
-2026-09-24 in which every set came back `ok` again. `local/` is not committed, so the run behind
+2026-09-24 in which every set came back `ok` again, and the `question/indirection` row, which is
+its December 2026 wording on `jev-1.13.0`. `local/` is not committed, so the run behind
 it is not in the repository: `jevlint self-test` produces it again, at the cost of the calls.
 
 | check | clean | broken | fixed | span |
@@ -50,9 +52,9 @@ it is not in the repository: `jevlint self-test` produces it again, at the cost 
 | `question/double-negative` | 0.03 | 0.80 | 0.03 | 0.77 |
 | `query/overlapping-questions` | 0.02 | 0.75 | 0.03 | 0.73 |
 | `state/adversarial-content` | 0.27 | 0.97 | n/a | 0.70 |
+| `question/indirection` | 0.12 | 0.81 | 0.16 | 0.69 |
 | `score/multi-dimension` | 0.19 | 0.87 | 0.23 | 0.68 |
 | `question/compound-judgment` | 0.18 | 0.83 | 0.17 | 0.65 |
-| `question/indirection` | 0.21 | 0.85 | 0.47 | 0.64 |
 | `question/arithmetic` | 0.06 | 0.67 | 0.07 | 0.61 |
 | `question/answerable-in-code` | 0.35 | 0.89 | 0.20 | 0.54 |
 | `question/unsettled-case` | 0.16 | 0.69 | 0.14 | 0.53 |
@@ -110,10 +112,10 @@ against: one over the whole file, and one over what the checks ask. `corpus/meas
 the triggers from the catalogue on disk and compares the second, because rewording a hint leaves
 the answers untouched while rewording a check's own question does not. Where the two ask
 different things it prints the mismatch and names both, since a rate is then a threshold applied
-to answers nobody gave it. The table below was harvested by `corpus/harvest.py` over 1173 calls, the
-last of them on 2026-09-25 re-reading `question/refers-to-sibling`, `choice/undetermined-outcome` and
-`question/arithmetic` with their new gate and second questions, and leaving every other reading
-where it was, from a catalogue asking `73a5078da1e5`.
+to answers nobody gave it. The table below was harvested by `corpus/harvest.py` over 1347 calls, the
+last of them on 2026-12-16 re-reading `question/indirection` and `choice/undetermined-outcome` on
+`jev-1.13.0` after the first was reworded and the second's trigger moved, and leaving every other
+reading where it was, from a catalogue asking `1a50608e1243`.
 
 | check | catches the docs' own example | of those, quoted | fires on a question labelled clean | fires on a field query |
 | --- | --- | --- | --- | --- |
@@ -528,7 +530,7 @@ material here:
 | check | detected | what the answers did |
 | --- | --- | --- |
 | `question/double-negative` | 20 of 20, and 13 of 14 on a milder form | nothing, on boolq and on the policy cases |
-| `question/indirection` | 12 of 20 | nothing, on the policy cases |
+| `question/indirection` | 12 of 20, with the wording it carried until December 2026 | nothing, on the policy cases |
 | `question/undefined-boundary` | 7 of 8 | nothing: the repeat spread rose from 0.0046 to 0.0069, under the floor |
 
 The policy cases are the hardest material in decision-v7 that these checks can be asked about: of
@@ -795,6 +797,8 @@ clean example.
 | --- | --- | --- | --- |
 | `state/answer-absent`, both wordings | 0.37 to 0.57 | 0.06 to 0.38 | they overlap |
 | `choice/undetermined-outcome` | 0.83 to 0.97 | 0.04 to 0.53 | 0.30 |
+| the same, on `jev-1.14.0` | 0.77 to 0.98 | 0.03 to 0.47 | 0.30 |
+| the same, on `jev-1.16.0` | 0.76 to 1.00 | 0.00 to 0.20 | 0.56 |
 
 `state/answer-absent` reads a hidden die roll at 0.40 and a corpus question at 0.38, so no
 threshold on it separates the two. The check is right to clear: a die state carries the record the
@@ -973,6 +977,83 @@ The check itself fires on no question in the docs tier or the field tier. Its `f
 reads 0.40, the highest in the self-test table, on a repaired question pointing at a decision
 recorded in the state: a named earlier decision reads as close to a named earlier question even
 where the state holds it.
+
+## On newer Jev builds
+
+Measured on 2026-12-16, the day 1.16 was released. Three `jevlint self-test` runs on each of
+`jev-1.13.0`, `jev-1.14.0` and `jev-1.16.0` separated all 50 example sets every time. Two checks
+had to change first.
+
+**`question/indirection` was reworded.** On 1.16 the old wording took one detail of one thing, such
+as "the expiry date on this passport", for a chain of lookups. `corpus/indirection.py` asks about 15
+chains and 26 plain questions, three times each:
+
+| | chains it fires on | plain questions it fires on |
+| --- | --- | --- |
+| old wording, 1.13 | 15 of 15 | 1 of 26 |
+| old wording, 1.14 | 15 of 15 | 3 of 26 |
+| old wording, 1.16 | 15 of 15 | 21 of 26 |
+| new wording, on each of the three | 15 of 15 | 1 of 26 |
+
+The one it still gets wrong is "Is the applicant's employer named?". The cases are written here, by
+the author of the wording. The new wording is also less sensitive to a mild chain: "the return
+request the case refers to" reads 0.41 on 1.13, where the old one read 0.74.
+
+**`choice/undetermined-outcome` has a lower trigger**, 0.62 instead of 0.70, because its parcels
+example read as low as 0.64 on 1.16. Material that settles its own question reads lower there too,
+so the gap widened.
+
+**On the corpus, 1.16 catches every gold negative 1.13 does and fires slightly more on the rest.**
+`corpus/measure.py --scores=corpus/scores-1.16.json` prints the whole table. These are the checks
+whose count moved by two or more:
+
+| check | labelled clean, 1.13 | labelled clean, 1.16 | field, 1.13 | field, 1.16 |
+| --- | --- | --- | --- | --- |
+| `score/degree-levels` | 1 of 15 | 4 of 15 | 3 of 10 | 3 of 10 |
+| `score/multi-dimension` | 0 of 14 | 2 of 14 | 0 of 10 | 1 of 10 |
+| `question/answerable-in-code` | 0 of 52 | 2 of 52 | 0 of 62 | 1 of 62 |
+| `question/criteria-off-topic` | 0 of 23 | 0 of 23 | 0 of 62 | 2 of 62 |
+| `question/numeric-representation` | 0 of 52 | 0 of 52 | 0 of 62 | 2 of 62 |
+| `question/compound-judgment` | 4 of 53 | 4 of 53 | 26 of 62 | 28 of 62 |
+
+**`state/answer-absent` catches more on 1.16 and raises no false alarm.** The same samples on both
+builds, from `corpus/squad.py --items=200` and `corpus/decision.py --items=100` with
+`TYPESAFE_DEFAULT_MODEL` naming the build, at its 0.60 trigger:
+
+| | 1.13 | 1.16 |
+| --- | --- | --- |
+| SQuAD, unanswerable from the passage | 27 of 100 | 33 of 100 |
+| SQuAD, answerable from the passage | 0 of 100 | 0 of 100 |
+| decision-v7, policy taken away | 63 of 100 | 87 of 100 |
+| decision-v7, policy in the state | 0 of 100 | 0 of 100 |
+
+**decision-v7's policy cases can no longer show an improvement on 1.16.** Jev answers all 100 of them
+correctly as written, against 87 on 1.13, so an experiment here that measures whether a rewrite
+improves those answers has nothing left to improve on that build.
+
+**`question/date-comparison` stays an error on 1.16.** `corpus/dates.py` asks 360 date questions
+with computed answers:
+
+| answered right | 1.13 | 1.14 | 1.16 |
+| --- | --- | --- | --- |
+| calendar-day windows, ordering, "two weeks ago", mixed formats: eight kinds | 193 of 240 | 191 of 240 | 240 of 240 |
+| fiscal quarters | 21 of 30 | 22 of 30 | 27 of 30 |
+| business days | 26 of 30 | 24 of 30 | 25 of 30 |
+| time zones | 13 of 30 | 13 of 30 | 24 of 30 |
+| "within N months" | 20 of 30 | 20 of 30 | 21 of 30 |
+
+The bar set before the run was 95% overall and 90% on every kind, and 1.16 got 94%, with three kinds
+under 90%. The severity cannot follow the kind, because the check reads the question and not the
+state: "Was the claim filed in time?" is the same question over 30 days and over 30 business days.
+The check's hint says which kinds are reasonable to accept.
+
+**Describing only `true` on a Noul cost nothing on 1.16**, so no check asks for the `false` side. Over
+508 decision-v7 Nouls that ship both descriptions and 96 written for this, 564 of 604 answers were
+right with `true` alone and 563 with both. On 1.13 it was 558 and 565. The 96 were easy, 95 right
+with no criteria at all, so this says little about a category that is hard to draw. The script was
+not kept.
+
+Everything else on this page was measured on 1.13 and has not been run again.
 
 ## Measured against SQuAD 2.0
 

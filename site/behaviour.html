@@ -55,8 +55,59 @@ API quote it exactly:</p>
 </tr>
 </tbody>
 </table></div>
+<p>Sent again on 2026-12-16 to <code>jev-1.13.0</code>, <code>jev-1.14.0</code> and <code>jev-1.16.0</code>, with the same result on
+all three unless the row says otherwise:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>what was sent</th>
+<th>HTTP</th>
+<th>what came back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a Choice description or a Score level as an object or a list</td>
+<td>200</td>
+<td>answered</td>
+</tr>
+<tr>
+<td>a Choice description as a number or a boolean</td>
+<td>422</td>
+<td><code>Input should be a valid string</code></td>
+</tr>
+<tr>
+<td>a Score level as a number or a null</td>
+<td>422</td>
+<td><code>Input should be a valid string</code></td>
+</tr>
+<tr>
+<td>a Score with eleven levels</td>
+<td>422</td>
+<td><code>List should have at most 10 items after validation, not 11</code></td>
+</tr>
+<tr>
+<td>a <code>box</code> question and its image</td>
+<td>200</td>
+<td>answered by 1.14 and 1.16; 1.13 says <code>Invalid request.</code> with a 400</td>
+</tr>
+<tr>
+<td>a <code>box</code> question and no image</td>
+<td>200</td>
+<td>a box at a confidence of 0.09; sent to 1.16 only</td>
+</tr>
+<tr>
+<td><code>model</code> as <code>jev-1.13</code>, <code>jev-1.14</code> or <code>jev-1.16</code></td>
+<td>400</td>
+<td><code>Unknown model</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These are TypeSafe's names. OpenRouter lists the same builds as <code>typesafe/jev-1.13</code>,
+<code>typesafe/jev-1.14</code> and <code>typesafe/jev-1.16</code>, and has no name carrying the patch number.</p>
 <p>The control also settles a second thing: <code>jev-latest</code> resolved to <code>jev-1.13.0</code> on the day this
-ran, which is what the self-test comparison against the pinned build inferred from readings.</p>
+ran, which is what the self-test comparison against the pinned build inferred from readings. On
+2026-12-16 it resolved to <code>jev-1.14.0</code>, and <code>jev-preview</code> to <code>jev-1.16.0</code>.</p>
 <h2 id="the-catalogue-passes-its-own-checks">The catalogue passes its own checks</h2>
 <p>The checks are Jev questions, so the linter runs on them, every wording of every one:</p>
 <p>The 23 question-scoped wordings come back with one finding, over 50 calls. It is
@@ -80,6 +131,12 @@ so. Its highest reading over the question file is 0.56 against a 0.60 trigger, o
 <code>choice/overlapping-options</code>. Which side of the trigger a reading that close lands on is
 run-dependent, and this page has previously recorded the same file returning it as a finding
 and returning it as undecided. Both are the report refusing to pick a side it cannot support.</p>
+<p><strong>On Jev 1.16 it does not pass as cleanly.</strong> One run on 2026-12-16 against <code>jev-1.16.0</code> reported
+<code>state/answer-absent</code> on 9 of the 23 question-scoped wordings, at 0.61 to 0.76, where the same run
+against <code>jev-1.13.0</code> reported none. It also reported <code>noul/negated-phrasing</code> on three of the seven
+in the state file. Ordinary queries do not show the first: over 200 states that do hold the answer,
+<code>state/answer-absent</code> <a href="evidence.html#on-newer-jev-builds">fires on none on either build</a>. A question about
+a question, asked over a state that is itself a question, is the only material here it misreads.</p>
 <h2 id="asking-a-check-more-than-one-way">Asking a check more than one way</h2>
 <p>A check may carry several wordings. They go in one call, the mean is the answer, and the spread
 is printed with the finding.</p>

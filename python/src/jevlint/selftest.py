@@ -107,6 +107,8 @@ class SelfTest:
     WEAK = 0.30
 
     def __init__(self, catalogue: Catalogue, client: Client) -> None:
+        # What each call that did not come back said
+        self.failures: list[str] = []
         self._catalogue = catalogue
         self._client = client
 
@@ -182,7 +184,9 @@ class SelfTest:
 
         try:
             response = request.send()
-        except TypeSafeError:
+        except TypeSafeError as error:
+            self.failures.append(str(error))
+
             return None
 
         if check.compare == 'type':

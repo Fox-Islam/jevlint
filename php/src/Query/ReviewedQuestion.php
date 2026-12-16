@@ -118,11 +118,11 @@ final class ReviewedQuestion
         // which splits the mass the catch-all exists to collect. What makes an
         // option a catch-all is what its description says it holds.
         foreach ($this->criteria as $description) {
-            if (! is_string($description)) {
+            if (! is_string($description) && ! is_array($description)) {
                 continue;
             }
 
-            $text = mb_strtolower($description);
+            $text = mb_strtolower(is_string($description) ? $description : Json::inline($description));
 
             foreach (Text::list('words.catch_all_phrases') as $phrase) {
                 if (str_contains($text, $phrase)) {
@@ -139,6 +139,16 @@ final class ReviewedQuestion
      * check narrowed to a primitive that does not exist is refused at load
      */
     public const PRIMITIVES = ['noul', 'choice', 'score'];
+
+    /**
+     * Whether this asks where something is in an image, which Jev answers from
+     * 1.14 on. It is not one of the primitives, because no check that asks Jev
+     * was measured on one
+     */
+    public function isBox(): bool
+    {
+        return $this->type === 'box';
+    }
 
     public function isKnownType(): bool
     {

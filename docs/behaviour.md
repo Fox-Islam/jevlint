@@ -26,8 +26,25 @@ API quote it exactly:
 | Noul criteria as a list | 422 | `Input should be a valid dictionary or object to extract fields from` |
 | Choice criteria as a map | 200 | answered, `model: jev-1.13.0` |
 
+Sent again on 2026-12-16 to `jev-1.13.0`, `jev-1.14.0` and `jev-1.16.0`, with the same result on
+all three unless the row says otherwise:
+
+| what was sent | HTTP | what came back |
+| --- | --- | --- |
+| a Choice description or a Score level as an object or a list | 200 | answered |
+| a Choice description as a number or a boolean | 422 | `Input should be a valid string` |
+| a Score level as a number or a null | 422 | `Input should be a valid string` |
+| a Score with eleven levels | 422 | `List should have at most 10 items after validation, not 11` |
+| a `box` question and its image | 200 | answered by 1.14 and 1.16; 1.13 says `Invalid request.` with a 400 |
+| a `box` question and no image | 200 | a box at a confidence of 0.09; sent to 1.16 only |
+| `model` as `jev-1.13`, `jev-1.14` or `jev-1.16` | 400 | `Unknown model` |
+
+These are TypeSafe's names. OpenRouter lists the same builds as `typesafe/jev-1.13`,
+`typesafe/jev-1.14` and `typesafe/jev-1.16`, and has no name carrying the patch number.
+
 The control also settles a second thing: `jev-latest` resolved to `jev-1.13.0` on the day this
-ran, which is what the self-test comparison against the pinned build inferred from readings.
+ran, which is what the self-test comparison against the pinned build inferred from readings. On
+2026-12-16 it resolved to `jev-1.14.0`, and `jev-preview` to `jev-1.16.0`.
 
 ## The catalogue passes its own checks
 
@@ -56,6 +73,13 @@ so. Its highest reading over the question file is 0.56 against a 0.60 trigger, o
 `choice/overlapping-options`. Which side of the trigger a reading that close lands on is
 run-dependent, and this page has previously recorded the same file returning it as a finding
 and returning it as undecided. Both are the report refusing to pick a side it cannot support.
+
+**On Jev 1.16 it does not pass as cleanly.** One run on 2026-12-16 against `jev-1.16.0` reported
+`state/answer-absent` on 9 of the 23 question-scoped wordings, at 0.61 to 0.76, where the same run
+against `jev-1.13.0` reported none. It also reported `noul/negated-phrasing` on three of the seven
+in the state file. Ordinary queries do not show the first: over 200 states that do hold the answer,
+`state/answer-absent` [fires on none on either build](evidence.md#on-newer-jev-builds). A question about
+a question, asked over a state that is itself a question, is the only material here it misreads.
 
 ## Asking a check more than one way
 

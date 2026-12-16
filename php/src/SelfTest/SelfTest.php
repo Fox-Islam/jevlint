@@ -29,6 +29,9 @@ final class SelfTest
     /** Below this, it separates them, but not by much */
     public const WEAK = 0.30;
 
+    /** @var list<string> what each call that did not come back said */
+    public array $failures = [];
+
     public function __construct(
         private readonly Catalogue $catalogue,
         private readonly Client $client,
@@ -118,7 +121,9 @@ final class SelfTest
 
         try {
             $response = $request->send();
-        } catch (TypeSafeException) {
+        } catch (TypeSafeException $exception) {
+            $this->failures[] = $exception->getMessage();
+
             return null;
         }
 

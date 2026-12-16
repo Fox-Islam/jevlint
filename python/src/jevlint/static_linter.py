@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .catalogue import Catalogue, Check
+from .catalogue import Catalogue, Check, compare_versions
 from .errors import JevLintError
 from .query import Query, ReviewedQuestion
 from .report import Finding, Patch, Report, Severity
@@ -19,12 +19,15 @@ from .rules import RULES
 from .support import Json, has_letter, is_invisible, is_letter_or_number
 from .text import Text
 
-_PINNED_BUILD = re.compile(r'^jev-\d+(?:\.\d+)*$')
+_PINNED_BUILD = re.compile(r'^(?:jev-\d+\.\d+\.\d+|typesafe/jev-\d+\.\d+)$')
 
 _WHOLE_NUMBER = re.compile(r'^-?\d+$')
 
 # What the API takes, as `Too many choices. Must have at most 255 choices.` on a 400.
 _MOST_OPTIONS = 255
+
+# The first Jev version that answers a `box` question.
+_FIRST_WITH_BOX = '1.14'
 
 # The largest number a JavaScript object treats as an array index.
 _LARGEST_INDEX = 4294967294
@@ -67,7 +70,7 @@ class StaticLinter:
         self._query_rules(query, report)
 
         for question in query.questions:
-            self._question_rules(question, report)
+            self._question_rules(question, query.has_assets(), report)
 
     def _applicable(self, query: Query) -> int:
         """
@@ -117,8 +120,9 @@ class StaticLinter:
             seen[text] = question.id
 
         # A request naming no build at all makes no claim about one, and the
-        # report names the build it ran against. An alias claims a build and
-        # resolves to a different one the day a newer lands.
+        # report names the build it ran against. An alias moves the day a newer
+        # build lands. TypeSafe names a build `jev-1.13.0` and OpenRouter names the
+        # same one `typesafe/jev-1.13`, and neither takes the other's form.
         if isinstance(query.model, str) and _PINNED_BUILD.match(query.model) is None:
             self._raise(
                 'query.floatingModel',
@@ -127,7 +131,7 @@ class StaticLinter:
                 Text.of('evidence.found_quoted', {'what': query.model}),
             )
 
-        extra = [key for key in query.raw if key not in ('state', 'questions', 'model')]
+        extra = [key for key in query.raw if key not in ('state', 'questions', 'model', 'assets')]
 
         if len(extra) > 0:
             # The keys as pointers, not only inside the sentence. An error whose
@@ -156,8 +160,10 @@ class StaticLinter:
                 Text.of('evidence.state_size', {'size': size, 'threshold': self._max_state_chars}),
             )
 
-    def _question_rules(self, question: ReviewedQuestion, report: Report) -> None:
-        if not question.is_known_type():
+    def _question_rules(self, question: ReviewedQuestion, has_images: bool, report: Report) -> None:
+        box = question.is_box() and compare_versions(self._catalogue.jev, _FIRST_WITH_BOX) >= 0
+
+        if not question.is_known_type() and not box:
             self._raise(
                 'question.unknownType',
                 question.id,
@@ -184,6 +190,15 @@ class StaticLinter:
                     Patch.LOSSLESS,
                 ),
             )
+
+        # A box takes no criteria, and its instructions name a thing to find
+        # instead of asking, so none of the rules below are about one.
+        if box:
+            # Every image is listed in `assets`, whichever string refers to it.
+            if not has_images:
+                self._raise('box.noImage', question.id, report)
+
+            return
 
         # `criteria` present but neither a list nor a map: a comma-separated
         # string reads as options to a person and is one value to the API.
@@ -311,7 +326,7 @@ class StaticLinter:
                 Text.of('evidence.option_count', {'count': len(labels)}),
             )
 
-        not_text = [value for _, value in entries if value is not None and not isinstance(value, str)]
+        not_text = [value for _, value in entries if value is not None and not isinstance(value, (str, dict, list))]
 
         if len(not_text) > 0:
             self._raise(
@@ -369,19 +384,6 @@ class StaticLinter:
         if criteria is None:
             if 'criteria' not in question.raw:
                 self._raise('score.noCriteria', question.id, report)
-
-            return
-
-        values = [value for _, value in question.entries()]
-        structured = [value for value in values if isinstance(value, (dict, list))]
-
-        if len(structured) > 0:
-            self._raise(
-                'score.levelsNotText',
-                question.id,
-                report,
-                Text.of('evidence.found', {'what': Json.inline(structured[0])}),
-            )
 
             return
 
@@ -451,7 +453,7 @@ class StaticLinter:
 
         wordless = [
             level for level in levels
-            if not isinstance(level, (dict, list)) and not has_letter(_scalar(level))
+            if level is not None and not isinstance(level, (dict, list)) and not has_letter(_scalar(level))
         ]
 
         if len(wordless) == len(levels):
@@ -460,6 +462,18 @@ class StaticLinter:
                 question.id,
                 report,
                 Text.of('evidence.levels', {'levels': ', '.join(_scalar(level) for level in levels)}),
+            )
+
+            return
+
+        not_text = [level for level in levels if not isinstance(level, (str, dict, list))]
+
+        if len(not_text) > 0:
+            self._raise(
+                'score.levelsNotText',
+                question.id,
+                report,
+                Text.of('evidence.found', {'what': Json.inline(not_text[0])}),
             )
 
     def _raise(

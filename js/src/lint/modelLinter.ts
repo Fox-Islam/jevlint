@@ -98,8 +98,19 @@ export class ModelLinter {
         this.questionCount = query.questions.length;
         const asked: string[] = [];
         const unreadable: string[] = [];
+        const boxes: string[] = [];
+
+        // Where the state names an image, all a check would be shown is the
+        // placeholder, and it would judge the query on that.
+        const readsState = this.checkState && !query.hasAssets();
 
         for (const question of query.questions) {
+            if (question.isBox()) {
+                boxes.push(question.id);
+
+                continue;
+            }
+
             // Nothing here can read a question whose type is not one Jev answers
             // or whose instruction is blank. Skipping it in silence left a report
             // that could not be told from one where every check ran.
@@ -112,7 +123,7 @@ export class ModelLinter {
             asked.push(question.id);
             await this.askAboutQuestion(question, report);
 
-            if (this.checkState && query.hasState()) {
+            if (readsState && query.hasState()) {
                 await this.askAboutState(query, question, report);
             }
         }
@@ -122,6 +133,13 @@ export class ModelLinter {
                 ids: unreadable.join(', '),
                 count: unreadable.length,
             }), this.catalogue.modelChecks('question').length * unreadable.length);
+        }
+
+        if (boxes.length > 0) {
+            report.skipped(Text.of('skipped.box_questions', {
+                ids: boxes.join(', '),
+                count: boxes.length,
+            }), this.catalogue.modelChecks('question').length * boxes.length);
         }
 
         // A check that asks whether a field serves the query cannot answer it
@@ -138,10 +156,10 @@ export class ModelLinter {
 
         this.reportFields(asked, report);
 
-        if (this.checkState && query.hasState()) {
+        if (readsState && query.hasState()) {
             await this.askAboutStateAlone(query, report);
         } else if (this.checkState) {
-            // A query with no state leaves every state-scoped check out. The only
+            // A query with no state, or one whose state names images, leaves every state-scoped check out. The only
             // other sign is a `state/missing` finding, which `--min=warning`
             // filters away.
             const stateScoped = ['state', 'state-field', 'state-once'].flatMap(
@@ -149,7 +167,9 @@ export class ModelLinter {
             );
 
             if (stateScoped.length > 0) {
-                report.skipped(Text.of('skipped.no_state', { count: stateScoped.length }), stateScoped.length);
+                report.skipped(query.hasState()
+                    ? Text.of('skipped.state_has_images', { count: stateScoped.length })
+                    : Text.of('skipped.no_state', { count: stateScoped.length }), stateScoped.length);
             }
         }
 

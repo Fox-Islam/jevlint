@@ -99,8 +99,18 @@ class ModelLinter:
         self._question_count = len(query.questions)
         asked: list[str] = []
         unreadable: list[str] = []
+        boxes: list[str] = []
+
+        # Where the state names an image, all a check would be shown is the
+        # placeholder, and it would judge the query on that.
+        reads_state = self._check_state and not query.has_assets()
 
         for question in query.questions:
+            if question.is_box():
+                boxes.append(question.id)
+
+                continue
+
             # Nothing here can read a question whose type is not one Jev answers
             # or whose instruction is blank. Skipping it in silence left a report
             # that could not be told from one where every check ran.
@@ -112,7 +122,7 @@ class ModelLinter:
             asked.append(question.id)
             self._ask_about_question(question, report)
 
-            if self._check_state and query.has_state():
+            if reads_state and query.has_state():
                 self._ask_about_state(query, question, report)
 
         if len(unreadable) > 0:
@@ -120,6 +130,12 @@ class ModelLinter:
                 'ids': ', '.join(unreadable),
                 'count': len(unreadable),
             }), len(self._catalogue.model_checks('question')) * len(unreadable))
+
+        if len(boxes) > 0:
+            report.skipped(Text.of('skipped.box_questions', {
+                'ids': ', '.join(boxes),
+                'count': len(boxes),
+            }), len(self._catalogue.model_checks('question')) * len(boxes))
 
         # A check that asks whether a field serves the query cannot answer it from
         # some of the questions. Narrowed, it reads a field the hidden questions
@@ -134,10 +150,10 @@ class ModelLinter:
 
         self._report_fields(asked, report)
 
-        if self._check_state and query.has_state():
+        if reads_state and query.has_state():
             self._ask_about_state_alone(query, report)
         elif self._check_state:
-            # A query with no state leaves every state-scoped check out. The only
+            # A query with no state, or one whose state names images, leaves every state-scoped check out. The only
             # other sign is a `state/missing` finding, which `--min=warning`
             # filters away.
             state_scoped = [
@@ -146,7 +162,11 @@ class ModelLinter:
             ]
 
             if len(state_scoped) > 0:
-                report.skipped(Text.of('skipped.no_state', {'count': len(state_scoped)}), len(state_scoped))
+                report.skipped(
+                    Text.of('skipped.state_has_images', {'count': len(state_scoped)}) if query.has_state()
+                    else Text.of('skipped.no_state', {'count': len(state_scoped)}),
+                    len(state_scoped),
+                )
 
         self._ask_about_query(query, report)
 

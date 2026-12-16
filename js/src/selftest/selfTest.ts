@@ -23,6 +23,9 @@ export class SelfTest {
     /** Below this, it separates them, but not by much */
     static readonly WEAK = 0.30;
 
+    /** What each call that did not come back said */
+    readonly failures: string[] = [];
+
     constructor(
         private readonly catalogue: Catalogue,
         private readonly client: Client,
@@ -108,6 +111,8 @@ export class SelfTest {
             if (!(error instanceof TypeSafeError)) {
                 throw error;
             }
+
+            this.failures.push(error.message);
 
             return null;
         }

@@ -256,22 +256,27 @@ final class Linter
     private function noteVersion(Query $query, Report $report): void
     {
         if (! is_string($query->model)
-            || preg_match('/^jev-(\d+(?:\.\d+)*)$/', $query->model, $named) !== 1
-            || $named[1] === $this->catalogue->jev) {
+            || preg_match('~^(?:typesafe/)?jev-(\d+(?:\.\d+)*)$~', $query->model, $named) !== 1) {
             return;
         }
 
-        // `--jev` only takes a version the catalogue covers, and a build id
-        // carrying a patch number - `jev-1.13.0` is what the API answers for
-        // `jev-latest` - is not one, so telling every reader to pass it sent
-        // half of them to a flag that refuses the value they would pass.
-        $covered = in_array($named[1], $this->catalogue->versions, true);
+        // The catalogue is versioned by the first two parts, so `jev-1.16.0` and
+        // OpenRouter's `typesafe/jev-1.16` are both checked by the rules for 1.16.
+        $version = implode('.', array_slice(explode('.', $named[1]), 0, 2));
+
+        if ($version === $this->catalogue->jev) {
+            return;
+        }
+
+        // `--jev` only takes a version the catalogue covers, so a reader is not
+        // sent to a flag that refuses the value they would pass.
+        $covered = in_array($version, $this->catalogue->versions, true);
 
         $about = [
             'source' => $query->source,
             'model' => $query->model,
             'jev' => $this->catalogue->jev,
-            'named' => $named[1],
+            'named' => $version,
         ];
 
         $report->note($covered

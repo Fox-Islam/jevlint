@@ -58,6 +58,10 @@ export class Probe {
             throw new JevLintError(Text.of('probe.needs_state'));
         }
 
+        if (query.hasAssets()) {
+            throw new JevLintError(Text.of('probe.has_images'));
+        }
+
         const probes = new Map<string, QuestionProbe>();
         const unsendable: string[] = [];
 

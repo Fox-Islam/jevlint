@@ -7,7 +7,8 @@ What the checks are measured against, beyond the two examples each one ships.
 | `gold.json` | 22 questions the TypeSafe docs discuss in prose | by the docs, with the quotation and the defect named |
 | `docs-examples.json` | 76 entries, 52 distinct, from the docs' cookbooks, patterns and demos | correct by publication: TypeSafe wrote them as how to do it |
 | `field.json` | 62 questions from `jev-bias-bench` and the Atarim API | unlabelled |
-| `scores.json` | what every check put on every one of them | runs of `harvest.py`, 1173 calls so far |
+| `scores.json` | what every check put on every one of them | runs of `harvest.py`, 1347 calls so far |
+| `scores-1.16.json` | the same, asked of `jev-1.16.0` | runs of `harvest.py --model=jev-1.16.0`, 266 calls |
 | `build.py` | the three above, as query files jevlint can read | - |
 | `answers.py` | asking Jev one question and scoring the answer against its label, for the scripts that do both | - |
 | `dogfood.py` | the catalogue's own check wordings, as query files | - |
@@ -36,6 +37,8 @@ What the checks are measured against, beyond the two examples each one ships.
 | `borderline.py` | `question/unsettled-case`, on paragraphs with an edge planted in them | planted, the edge being known |
 | `encoded.py` | whether a value written as hex costs an answer | computed, not judged |
 | `flores.py` | what a spare field costs by the language it is written in | the language each FLORES-200 file holds |
+| `dates.py` | Jev's own answers to twelve kinds of date question | generated from a seed, answers computed |
+| `indirection.py` | `question/indirection` on chains of lookups and on plain details | written here, labelled by construction |
 | `drift.py` | how far a re-harvest moved the readings, and which verdicts changed | - |
 | `arms/` | the samples and the blind rewrites the four arm experiments run over | - |
 | `pages.py` | mirrors the documentation pages the docs tier was lifted from | - |
@@ -45,6 +48,7 @@ What the checks are measured against, beyond the two examples each one ships.
 python3 corpus/build.py                # the three source files into the query files in local/corpus
 python3 corpus/harvest.py [path/to/.env]   # score them, 250 calls
 python3 corpus/measure.py              # recall on the gold negatives, firing rate on the rest
+python3 corpus/measure.py --scores=corpus/scores-1.16.json   # the same on Jev 1.16
 python3 corpus/drift.py                # this harvest against the one it replaced
 ```
 
@@ -95,6 +99,8 @@ python3 corpus/locators.py            # each pick locator over its own broken ex
 python3 corpus/undetermined.py        # a Choice over a hidden draw, against the Choice questions the corpus holds
 python3 corpus/second.py              # the cleared_by and fired_by questions, beside the checks they overrule
 python3 corpus/sums.py                # generated sums by operation and size, three ways each
+python3 corpus/dates.py --model=jev-1.16.0         # which date questions Jev gets right
+python3 corpus/indirection.py --model=jev-1.16.0   # chains of lookups against plain details
 python3 corpus/borderline.py --items=12   # an edge planted in a paragraph, six arms over each
 python3 corpus/flores.py --items=12   # one spare field per arm, the same sentences in another language
 ```

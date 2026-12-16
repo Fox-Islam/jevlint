@@ -10,6 +10,7 @@ that raises them reads the catalogue.
 """
 
 RULES = (
+    'box.noImage',
     'choice.criteriaShape',
     'choice.descriptionNotText',
     'choice.indexLikeOptions',

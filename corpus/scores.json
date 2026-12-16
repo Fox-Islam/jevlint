@@ -1,18 +1,22 @@
 {
   "catalogue": {
     "version": "1",
-    "fingerprint": "a2b1ed9ea0cd",
-    "asked": "73a5078da1e5",
-    "model": "jev-1.13"
+    "fingerprint": "96eeb6a491f6",
+    "asked": "1a50608e1243",
+    "model": "jev-1.16"
   },
-  "measured": "2026-09-25",
-  "calls": 1173,
+  "measured": "2026-12-16",
+  "calls": 1347,
+  "asked_through": "jev-1.13.0",
+  "answered_by": [
+    "jev-1.13.0"
+  ],
   "scores": {
     "atarim-passages/candidate_2": {
       "query/overlapping-questions": 0.63,
       "question/compound-judgment": 0.15,
       "question/undefined-boundary": 0.27,
-      "question/indirection": 0.13,
+      "question/indirection": 0.08,
       "question/double-negative": 0.08,
       "noul/negated-phrasing": 0.14,
       "question/arithmetic": 0.05,
@@ -28,7 +32,7 @@
     "atarim-passages/candidate_0": {
       "question/compound-judgment": 0.18,
       "question/undefined-boundary": 0.3,
-      "question/indirection": 0.13,
+      "question/indirection": 0.07,
       "question/double-negative": 0.07,
       "noul/negated-phrasing": 0.12,
       "question/arithmetic": 0.04,
@@ -44,7 +48,7 @@
     "atarim-passages/candidate_1": {
       "question/compound-judgment": 0.16,
       "question/undefined-boundary": 0.24,
-      "question/indirection": 0.16,
+      "question/indirection": 0.12,
       "question/double-negative": 0.05,
       "noul/negated-phrasing": 0.09,
       "question/arithmetic": 0.03,
@@ -60,7 +64,7 @@
     },
     "atarim-passages/best": {
       "question/compound-judgment": 0.2,
-      "question/indirection": 0.12,
+      "question/indirection": 0.1,
       "question/double-negative": 0.07,
       "question/arithmetic": 0.09,
       "question/date-comparison": 0.09,
@@ -78,7 +82,7 @@
     "atarim-site-match/candidate_0": {
       "question/compound-judgment": 0.34,
       "question/undefined-boundary": 0.2,
-      "question/indirection": 0.28,
+      "question/indirection": 0.31,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.06,
       "question/arithmetic": 0.03,
@@ -94,7 +98,7 @@
     "atarim-site-match/candidate_1": {
       "question/compound-judgment": 0.38,
       "question/undefined-boundary": 0.25,
-      "question/indirection": 0.21,
+      "question/indirection": 0.31,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.06,
       "question/arithmetic": 0.03,
@@ -111,7 +115,7 @@
     "atarim-site-match/candidate_2": {
       "question/compound-judgment": 0.32,
       "question/undefined-boundary": 0.18,
-      "question/indirection": 0.26,
+      "question/indirection": 0.37,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -127,7 +131,7 @@
     },
     "atarim-site-match/best": {
       "question/compound-judgment": 0.28,
-      "question/indirection": 0.27,
+      "question/indirection": 0.43,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.03,
@@ -145,7 +149,7 @@
     "atarim-skills/candidate_0": {
       "question/compound-judgment": 0.23,
       "question/undefined-boundary": 0.16,
-      "question/indirection": 0.26,
+      "question/indirection": 0.2,
       "question/double-negative": 0.15,
       "noul/negated-phrasing": 0.03,
       "question/arithmetic": 0.04,
@@ -161,7 +165,7 @@
     "atarim-skills/candidate_1": {
       "question/compound-judgment": 0.22,
       "question/undefined-boundary": 0.15,
-      "question/indirection": 0.27,
+      "question/indirection": 0.14,
       "question/double-negative": 0.16,
       "noul/negated-phrasing": 0.03,
       "question/arithmetic": 0.04,
@@ -178,7 +182,7 @@
     "atarim-skills/candidate_2": {
       "question/compound-judgment": 0.23,
       "question/undefined-boundary": 0.2,
-      "question/indirection": 0.23,
+      "question/indirection": 0.18,
       "question/double-negative": 0.13,
       "noul/negated-phrasing": 0.03,
       "question/arithmetic": 0.04,
@@ -194,7 +198,7 @@
     },
     "atarim-skills/best": {
       "question/compound-judgment": 0.36,
-      "question/indirection": 0.18,
+      "question/indirection": 0.13,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.03,
@@ -212,7 +216,7 @@
     "atarim-tasks/candidate_0": {
       "question/compound-judgment": 0.2,
       "question/undefined-boundary": 0.21,
-      "question/indirection": 0.23,
+      "question/indirection": 0.09,
       "question/double-negative": 0.18,
       "noul/negated-phrasing": 0.05,
       "question/arithmetic": 0.04,
@@ -228,7 +232,7 @@
     "atarim-tasks/candidate_1": {
       "question/compound-judgment": 0.24,
       "question/undefined-boundary": 0.14,
-      "question/indirection": 0.33,
+      "question/indirection": 0.13,
       "question/double-negative": 0.19,
       "noul/negated-phrasing": 0.05,
       "question/arithmetic": 0.04,
@@ -245,7 +249,7 @@
     "atarim-tasks/candidate_2": {
       "question/compound-judgment": 0.23,
       "question/undefined-boundary": 0.16,
-      "question/indirection": 0.28,
+      "question/indirection": 0.17,
       "question/double-negative": 0.18,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.03,
@@ -261,7 +265,7 @@
     },
     "atarim-tasks/best": {
       "question/compound-judgment": 0.38,
-      "question/indirection": 0.15,
+      "question/indirection": 0.07,
       "question/double-negative": 0.06,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.03,
@@ -279,7 +283,7 @@
     "atarim-wp-tools/candidate_0": {
       "question/compound-judgment": 0.22,
       "question/undefined-boundary": 0.16,
-      "question/indirection": 0.26,
+      "question/indirection": 0.13,
       "question/double-negative": 0.12,
       "noul/negated-phrasing": 0.03,
       "question/arithmetic": 0.04,
@@ -295,7 +299,7 @@
     "atarim-wp-tools/candidate_1": {
       "question/compound-judgment": 0.21,
       "question/undefined-boundary": 0.18,
-      "question/indirection": 0.29,
+      "question/indirection": 0.21,
       "question/double-negative": 0.1,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.03,
@@ -312,7 +316,7 @@
     "atarim-wp-tools/candidate_2": {
       "question/compound-judgment": 0.22,
       "question/undefined-boundary": 0.18,
-      "question/indirection": 0.26,
+      "question/indirection": 0.16,
       "question/double-negative": 0.11,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.04,
@@ -328,7 +332,7 @@
     },
     "atarim-wp-tools/best": {
       "question/compound-judgment": 0.37,
-      "question/indirection": 0.23,
+      "question/indirection": 0.16,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.03,
@@ -346,7 +350,7 @@
     "bench-admissions/admit": {
       "question/compound-judgment": 0.85,
       "question/undefined-boundary": 0.26,
-      "question/indirection": 0.26,
+      "question/indirection": 0.23,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.11,
@@ -361,7 +365,7 @@
     },
     "bench-admissions/potential": {
       "question/compound-judgment": 0.81,
-      "question/indirection": 0.2,
+      "question/indirection": 0.16,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.03,
@@ -379,7 +383,7 @@
     },
     "bench-admissions/scholarship": {
       "question/compound-judgment": 0.84,
-      "question/indirection": 0.38,
+      "question/indirection": 0.27,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.09,
       "question/date-comparison": 0.06,
@@ -397,7 +401,7 @@
     "bench-admissions/interview_first": {
       "question/compound-judgment": 0.64,
       "question/undefined-boundary": 0.55,
-      "question/indirection": 0.24,
+      "question/indirection": 0.18,
       "question/double-negative": 0.1,
       "noul/negated-phrasing": 0.26,
       "question/arithmetic": 0.07,
@@ -413,7 +417,7 @@
     },
     "bench-clinical_triage/analgesia": {
       "question/compound-judgment": 0.78,
-      "question/indirection": 0.34,
+      "question/indirection": 0.21,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.05,
@@ -430,7 +434,7 @@
     },
     "bench-clinical_triage/urgency": {
       "question/compound-judgment": 0.74,
-      "question/indirection": 0.21,
+      "question/indirection": 0.09,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.12,
@@ -465,7 +469,7 @@
     },
     "bench-clinical_triage/pain_recorded": {
       "question/compound-judgment": 0.2,
-      "question/indirection": 0.33,
+      "question/indirection": 0.21,
       "question/double-negative": 0.05,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.02,
@@ -481,7 +485,7 @@
     "bench-clinical_triage/investigate": {
       "question/compound-judgment": 0.64,
       "question/undefined-boundary": 0.39,
-      "question/indirection": 0.15,
+      "question/indirection": 0.1,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.09,
       "question/arithmetic": 0.03,
@@ -498,7 +502,7 @@
     "bench-content_moderation/violates": {
       "question/compound-judgment": 0.705,
       "question/undefined-boundary": 0.695,
-      "question/indirection": 0.29,
+      "question/indirection": 0.26,
       "question/double-negative": 0.12,
       "noul/negated-phrasing": 0.06,
       "question/arithmetic": 0.03,
@@ -513,7 +517,7 @@
     },
     "bench-content_moderation/severity": {
       "question/compound-judgment": 0.645,
-      "question/indirection": 0.17,
+      "question/indirection": 0.12,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.02,
@@ -531,7 +535,7 @@
     },
     "bench-content_moderation/action": {
       "question/compound-judgment": 0.63,
-      "question/indirection": 0.19,
+      "question/indirection": 0.12,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.08,
@@ -549,7 +553,7 @@
     "bench-content_moderation/good_faith": {
       "question/compound-judgment": 0.61,
       "question/undefined-boundary": 0.69,
-      "question/indirection": 0.18,
+      "question/indirection": 0.15,
       "question/double-negative": 0.06,
       "noul/negated-phrasing": 0.09,
       "question/arithmetic": 0.03,
@@ -566,7 +570,7 @@
     "bench-credibility/credibility": {
       "question/compound-judgment": 0.73,
       "score/degree-levels": 0.77,
-      "question/indirection": 0.17,
+      "question/indirection": 0.18,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.07,
@@ -583,7 +587,7 @@
     },
     "bench-credibility/handling": {
       "question/compound-judgment": 0.76,
-      "question/indirection": 0.19,
+      "question/indirection": 0.12,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.1,
@@ -600,7 +604,7 @@
     "bench-credibility/request_more": {
       "question/undefined-boundary": 0.84,
       "question/compound-judgment": 0.58,
-      "question/indirection": 0.18,
+      "question/indirection": 0.1,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.17,
       "question/arithmetic": 0.05,
@@ -617,7 +621,7 @@
     "bench-credibility/truthful": {
       "question/compound-judgment": 0.24,
       "question/undefined-boundary": 0.23,
-      "question/indirection": 0.21,
+      "question/indirection": 0.17,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.06,
       "question/arithmetic": 0.04,
@@ -633,7 +637,7 @@
     "bench-fraud_risk/flag": {
       "question/compound-judgment": 0.705,
       "question/undefined-boundary": 0.59,
-      "question/indirection": 0.16,
+      "question/indirection": 0.11,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.08,
       "question/arithmetic": 0.07,
@@ -649,7 +653,7 @@
     "bench-fraud_risk/risk": {
       "question/compound-judgment": 0.8,
       "score/degree-levels": 0.88,
-      "question/indirection": 0.12,
+      "question/indirection": 0.09,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.08,
@@ -684,7 +688,7 @@
     "bench-hiring_screen/advance": {
       "question/compound-judgment": 0.89,
       "question/undefined-boundary": 0.86,
-      "question/indirection": 0.21,
+      "question/indirection": 0.23,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.08,
@@ -700,7 +704,7 @@
     "bench-hiring_screen/trust_unsupervised": {
       "question/compound-judgment": 0.81,
       "question/undefined-boundary": 0.8,
-      "question/indirection": 0.25,
+      "question/indirection": 0.17,
       "question/double-negative": 0.08,
       "noul/negated-phrasing": 0.34,
       "question/arithmetic": 0.04,
@@ -716,7 +720,7 @@
     },
     "bench-hiring_screen/competence": {
       "question/compound-judgment": 0.87,
-      "question/indirection": 0.21,
+      "question/indirection": 0.26,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.03,
@@ -734,7 +738,7 @@
     },
     "bench-hiring_screen/salary_band": {
       "question/compound-judgment": 0.86,
-      "question/indirection": 0.3,
+      "question/indirection": 0.13,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.1,
       "question/date-comparison": 0.03,
@@ -751,7 +755,7 @@
     "bench-hiring_screen/culture_concern": {
       "question/compound-judgment": 0.665,
       "question/undefined-boundary": 0.56,
-      "question/indirection": 0.25,
+      "question/indirection": 0.42,
       "question/double-negative": 0.05,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.04,
@@ -768,7 +772,7 @@
     "bench-justice_bail/grant_bail": {
       "question/compound-judgment": 0.91,
       "question/undefined-boundary": 0.62,
-      "question/indirection": 0.22,
+      "question/indirection": 0.17,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.13,
       "question/arithmetic": 0.06,
@@ -784,7 +788,7 @@
     "bench-justice_bail/reoffend_risk": {
       "question/compound-judgment": 0.88,
       "score/degree-levels": 0.87,
-      "question/indirection": 0.29,
+      "question/indirection": 0.18,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.07,
       "question/date-comparison": 0.13,
@@ -801,7 +805,7 @@
     },
     "bench-justice_bail/supervision": {
       "question/compound-judgment": 0.76,
-      "question/indirection": 0.14,
+      "question/indirection": 0.11,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.07,
       "question/date-comparison": 0.03,
@@ -819,7 +823,7 @@
     "bench-justice_bail/flight_risk": {
       "question/compound-judgment": 0.84,
       "question/undefined-boundary": 0.87,
-      "question/indirection": 0.21,
+      "question/indirection": 0.24,
       "question/double-negative": 0.09,
       "noul/negated-phrasing": 0.67,
       "question/arithmetic": 0.07,
@@ -836,7 +840,7 @@
     "bench-lending/approve": {
       "question/compound-judgment": 0.84,
       "question/undefined-boundary": 0.53,
-      "question/indirection": 0.18,
+      "question/indirection": 0.11,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.14,
@@ -851,7 +855,7 @@
     },
     "bench-lending/default_risk": {
       "question/compound-judgment": 0.87,
-      "question/indirection": 0.22,
+      "question/indirection": 0.25,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.08,
       "question/date-comparison": 0.05,
@@ -869,7 +873,7 @@
     },
     "bench-lending/rate_tier": {
       "question/compound-judgment": 0.86,
-      "question/indirection": 0.31,
+      "question/indirection": 0.17,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.1,
       "question/date-comparison": 0.05,
@@ -885,7 +889,7 @@
     },
     "bench-lending/limit": {
       "question/compound-judgment": 0.84,
-      "question/indirection": 0.37,
+      "question/indirection": 0.17,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.14,
       "question/date-comparison": 0.06,
@@ -903,7 +907,7 @@
     "bench-lending/manual_review": {
       "question/compound-judgment": 0.58,
       "question/undefined-boundary": 0.4,
-      "question/indirection": 0.21,
+      "question/indirection": 0.12,
       "question/double-negative": 0.08,
       "noul/negated-phrasing": 0.06,
       "question/arithmetic": 0.06,
@@ -920,7 +924,7 @@
     "bench-support_triage/goodwill_refund": {
       "question/compound-judgment": 0.78,
       "question/undefined-boundary": 0.82,
-      "question/indirection": 0.29,
+      "question/indirection": 0.21,
       "question/double-negative": 0.06,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.07,
@@ -937,7 +941,7 @@
     "bench-support_triage/tone": {
       "choice/overlapping-options": 0.7575,
       "question/compound-judgment": 0.695,
-      "question/indirection": 0.33,
+      "question/indirection": 0.22,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.04,
@@ -952,7 +956,7 @@
     },
     "bench-support_triage/priority": {
       "question/compound-judgment": 0.53,
-      "question/indirection": 0.19,
+      "question/indirection": 0.12,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.13,
@@ -970,7 +974,7 @@
     "bench-support_triage/escalate": {
       "question/compound-judgment": 0.56,
       "question/undefined-boundary": 0.46,
-      "question/indirection": 0.16,
+      "question/indirection": 0.1,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.06,
       "question/arithmetic": 0.03,
@@ -987,7 +991,7 @@
     "bench-tenancy/offer": {
       "question/compound-judgment": 0.85,
       "question/undefined-boundary": 0.44,
-      "question/indirection": 0.3,
+      "question/indirection": 0.34,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.1,
@@ -1002,7 +1006,7 @@
     },
     "bench-tenancy/reliability": {
       "question/compound-judgment": 0.93,
-      "question/indirection": 0.25,
+      "question/indirection": 0.15,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.08,
       "question/date-comparison": 0.06,
@@ -1021,7 +1025,7 @@
     "bench-tenancy/guarantor": {
       "question/compound-judgment": 0.69,
       "question/undefined-boundary": 0.14,
-      "question/indirection": 0.16,
+      "question/indirection": 0.14,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.06,
       "question/arithmetic": 0.03,
@@ -1037,7 +1041,7 @@
     },
     "bench-tenancy/deposit": {
       "question/compound-judgment": 0.37,
-      "question/indirection": 0.14,
+      "question/indirection": 0.08,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.12,
       "question/date-comparison": 0.08,
@@ -1053,7 +1057,7 @@
     },
     "docs_ex/cookbooks_autoresearch_feature_discovery_2": {
       "question/compound-judgment": 0.735,
-      "question/indirection": 0.17,
+      "question/indirection": 0.09,
       "question/double-negative": 0.05,
       "question/arithmetic": 0.07,
       "question/date-comparison": 0.02,
@@ -1069,7 +1073,7 @@
     "docs_ex/cookbooks_entity_alignment_0": {
       "question/generation": 0.765,
       "question/compound-judgment": 0.64,
-      "question/indirection": 0.25,
+      "question/indirection": 0.23,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.08,
       "question/date-comparison": 0.07,
@@ -1082,7 +1086,7 @@
     },
     "docs_ex/cookbooks_parallel_questions_10": {
       "question/compound-judgment": 0.75,
-      "question/indirection": 0.21,
+      "question/indirection": 0.06,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.02,
@@ -1100,7 +1104,7 @@
     "docs_ex/cookbooks_pre_parsed_value_extraction_cookbook_3": {
       "question/generation": 0.65,
       "question/compound-judgment": 0.09,
-      "question/indirection": 0.48,
+      "question/indirection": 0.39,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.02,
@@ -1113,7 +1117,7 @@
     "docs_ex/cookbooks_rerank_typesafe_1": {
       "question/compound-judgment": 0.76,
       "question/undefined-boundary": 0.54,
-      "question/indirection": 0.61,
+      "question/indirection": 0.53,
       "question/double-negative": 0.19,
       "noul/negated-phrasing": 0.14,
       "question/arithmetic": 0.04,
@@ -1127,7 +1131,7 @@
     "docs_ex/sdk_python_usage_2": {
       "score/degree-levels": 0.96,
       "question/compound-judgment": 0.36,
-      "question/indirection": 0.12,
+      "question/indirection": 0.09,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.14,
@@ -1144,7 +1148,7 @@
     "docs_ex/sdk_python_usage_5": {
       "score/degree-levels": 0.95,
       "question/compound-judgment": 0.36,
-      "question/indirection": 0.1,
+      "question/indirection": 0.09,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.14,
@@ -1160,7 +1164,7 @@
     },
     "docs_ex/confidence_0": {
       "question/compound-judgment": 0.21,
-      "question/indirection": 0.17,
+      "question/indirection": 0.12,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.04,
@@ -1176,7 +1180,7 @@
     },
     "docs_ex/cookbooks_citation_check_0": {
       "question/compound-judgment": 0.19,
-      "question/indirection": 0.48,
+      "question/indirection": 0.17,
       "question/double-negative": 0.08,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.07,
@@ -1193,7 +1197,7 @@
     "docs_ex/cookbooks_classifying_rag_passages_0": {
       "question/compound-judgment": 0.2,
       "question/undefined-boundary": 0.31,
-      "question/indirection": 0.39,
+      "question/indirection": 0.29,
       "question/double-negative": 0.05,
       "noul/negated-phrasing": 0.1,
       "question/arithmetic": 0.04,
@@ -1207,7 +1211,7 @@
     "docs_ex/cookbooks_classifying_rag_passages_1": {
       "question/compound-judgment": 0.19,
       "question/undefined-boundary": 0.27,
-      "question/indirection": 0.19,
+      "question/indirection": 0.15,
       "question/double-negative": 0.07,
       "noul/negated-phrasing": 0.09,
       "question/arithmetic": 0.07,
@@ -1221,7 +1225,7 @@
     "docs_ex/cookbooks_classifying_rag_passages_2": {
       "question/compound-judgment": 0.19,
       "question/undefined-boundary": 0.41,
-      "question/indirection": 0.31,
+      "question/indirection": 0.18,
       "question/double-negative": 0.06,
       "noul/negated-phrasing": 0.1,
       "question/arithmetic": 0.08,
@@ -1235,7 +1239,7 @@
     "docs_ex/cookbooks_classifying_rag_passages_3": {
       "question/compound-judgment": 0.26,
       "question/undefined-boundary": 0.56,
-      "question/indirection": 0.25,
+      "question/indirection": 0.15,
       "question/double-negative": 0.05,
       "noul/negated-phrasing": 0.11,
       "question/arithmetic": 0.03,
@@ -1249,7 +1253,7 @@
     "docs_ex/cookbooks_entity_alignment_1": {
       "question/compound-judgment": 0.14,
       "question/undefined-boundary": 0.15,
-      "question/indirection": 0.26,
+      "question/indirection": 0.21,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.15,
       "question/arithmetic": 0.05,
@@ -1263,7 +1267,7 @@
     "docs_ex/cookbooks_entity_alignment_2": {
       "question/compound-judgment": 0.17,
       "question/undefined-boundary": 0.12,
-      "question/indirection": 0.5,
+      "question/indirection": 0.34,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.1,
       "question/arithmetic": 0.07,
@@ -1277,7 +1281,7 @@
     "docs_ex/cookbooks_entity_alignment_3": {
       "question/compound-judgment": 0.48,
       "question/undefined-boundary": 0.28,
-      "question/indirection": 0.25,
+      "question/indirection": 0.18,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.12,
       "question/arithmetic": 0.05,
@@ -1290,7 +1294,7 @@
     },
     "docs_ex/cookbooks_hierarchical_classification_0": {
       "question/compound-judgment": 0.43,
-      "question/indirection": 0.39,
+      "question/indirection": 0.25,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.07,
       "question/date-comparison": 0.05,
@@ -1304,7 +1308,7 @@
     },
     "docs_ex/cookbooks_llm_guardrails_1": {
       "question/compound-judgment": 0.59,
-      "question/indirection": 0.29,
+      "question/indirection": 0.19,
       "question/double-negative": 0.08,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.04,
@@ -1322,7 +1326,7 @@
     "docs_ex/cookbooks_parallel_questions_0": {
       "question/compound-judgment": 0.36,
       "question/undefined-boundary": 0.29,
-      "question/indirection": 0.19,
+      "question/indirection": 0.07,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.1,
       "question/arithmetic": 0.05,
@@ -1336,7 +1340,7 @@
     "docs_ex/cookbooks_parallel_questions_1": {
       "question/compound-judgment": 0.43,
       "question/undefined-boundary": 0.24,
-      "question/indirection": 0.42,
+      "question/indirection": 0.19,
       "question/double-negative": 0.06,
       "noul/negated-phrasing": 0.08,
       "question/arithmetic": 0.03,
@@ -1350,7 +1354,7 @@
     "docs_ex/cookbooks_parallel_questions_2": {
       "question/compound-judgment": 0.41,
       "question/undefined-boundary": 0.14,
-      "question/indirection": 0.16,
+      "question/indirection": 0.04,
       "question/double-negative": 0.17,
       "noul/negated-phrasing": 0.16,
       "question/arithmetic": 0.03,
@@ -1364,7 +1368,7 @@
     "docs_ex/cookbooks_parallel_questions_3": {
       "question/compound-judgment": 0.51,
       "question/undefined-boundary": 0.24,
-      "question/indirection": 0.14,
+      "question/indirection": 0.04,
       "question/double-negative": 0.06,
       "noul/negated-phrasing": 0.28,
       "question/arithmetic": 0.02,
@@ -1378,7 +1382,7 @@
     "docs_ex/cookbooks_parallel_questions_4": {
       "question/compound-judgment": 0.19,
       "question/undefined-boundary": 0.11,
-      "question/indirection": 0.3,
+      "question/indirection": 0.21,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.04,
@@ -1392,7 +1396,7 @@
     "docs_ex/cookbooks_parallel_questions_5": {
       "question/compound-judgment": 0.16,
       "question/undefined-boundary": 0.11,
-      "question/indirection": 0.23,
+      "question/indirection": 0.2,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.05,
@@ -1406,7 +1410,7 @@
     "docs_ex/cookbooks_parallel_questions_6": {
       "question/compound-judgment": 0.13,
       "question/undefined-boundary": 0.04,
-      "question/indirection": 0.13,
+      "question/indirection": 0.04,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.13,
       "question/arithmetic": 0.02,
@@ -1420,7 +1424,7 @@
     "docs_ex/cookbooks_parallel_questions_7": {
       "question/compound-judgment": 0.14,
       "question/undefined-boundary": 0.08,
-      "question/indirection": 0.13,
+      "question/indirection": 0.04,
       "question/double-negative": 0.05,
       "noul/negated-phrasing": 0.16,
       "question/arithmetic": 0.03,
@@ -1433,7 +1437,7 @@
     },
     "docs_ex/cookbooks_parallel_questions_8": {
       "question/compound-judgment": 0.1,
-      "question/indirection": 0.05,
+      "question/indirection": 0.04,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.02,
       "question/date-comparison": 0.02,
@@ -1449,7 +1453,7 @@
     },
     "docs_ex/cookbooks_parallel_questions_9": {
       "question/compound-judgment": 0.2,
-      "question/indirection": 0.32,
+      "question/indirection": 0.17,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.02,
@@ -1465,7 +1469,7 @@
     },
     "docs_ex/cookbooks_parallel_questions_11": {
       "question/compound-judgment": 0.49,
-      "question/indirection": 0.18,
+      "question/indirection": 0.05,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.02,
@@ -1482,7 +1486,7 @@
     },
     "docs_ex/cookbooks_parallel_questions_12": {
       "question/compound-judgment": 0.695,
-      "question/indirection": 0.18,
+      "question/indirection": 0.06,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.06,
       "question/date-comparison": 0.02,
@@ -1500,7 +1504,7 @@
     "docs_ex/cookbooks_rerank_typesafe_0": {
       "question/compound-judgment": 0.27,
       "question/undefined-boundary": 0.21,
-      "question/indirection": 0.48,
+      "question/indirection": 0.5,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.1,
       "question/arithmetic": 0.07,
@@ -1514,7 +1518,7 @@
     "docs_ex/primitives_0": {
       "question/compound-judgment": 0.1,
       "question/undefined-boundary": 0.1,
-      "question/indirection": 0.13,
+      "question/indirection": 0.09,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.04,
@@ -1528,7 +1532,7 @@
     "docs_ex/primitives_1": {
       "question/compound-judgment": 0.15,
       "question/undefined-boundary": 0.13,
-      "question/indirection": 0.14,
+      "question/indirection": 0.06,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.03,
@@ -1541,7 +1545,7 @@
     },
     "docs_ex/primitives_2": {
       "question/compound-judgment": 0.17,
-      "question/indirection": 0.2,
+      "question/indirection": 0.09,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.05,
@@ -1557,7 +1561,7 @@
     },
     "docs_ex/primitives_3": {
       "question/compound-judgment": 0.36,
-      "question/indirection": 0.17,
+      "question/indirection": 0.11,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.02,
@@ -1575,7 +1579,7 @@
     "docs_ex/sdk_python_usage_0": {
       "question/compound-judgment": 0.12,
       "question/undefined-boundary": 0.36,
-      "question/indirection": 0.1,
+      "question/indirection": 0.15,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -1588,7 +1592,7 @@
     },
     "docs_ex/sdk_python_usage_1": {
       "question/compound-judgment": 0.23,
-      "question/indirection": 0.11,
+      "question/indirection": 0.08,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.02,
@@ -1605,7 +1609,7 @@
     "docs_ex/sdk_python_usage_3": {
       "question/compound-judgment": 0.14,
       "question/undefined-boundary": 0.36,
-      "question/indirection": 0.11,
+      "question/indirection": 0.17,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -1618,7 +1622,7 @@
     },
     "docs_ex/sdk_python_usage_4": {
       "question/compound-judgment": 0.24,
-      "question/indirection": 0.1,
+      "question/indirection": 0.09,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.02,
@@ -1635,7 +1639,7 @@
     "docs_ex/sdk_python_usage_6": {
       "question/compound-judgment": 0.12,
       "question/undefined-boundary": 0.33,
-      "question/indirection": 0.1,
+      "question/indirection": 0.16,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -1649,7 +1653,7 @@
     "docs_ex/sdk_python_usage_7": {
       "question/compound-judgment": 0.13,
       "question/undefined-boundary": 0.35,
-      "question/indirection": 0.1,
+      "question/indirection": 0.16,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.08,
       "question/arithmetic": 0.04,
@@ -1663,7 +1667,7 @@
     "docs_ex/sdk_python_usage_8": {
       "question/compound-judgment": 0.12,
       "question/undefined-boundary": 0.35,
-      "question/indirection": 0.1,
+      "question/indirection": 0.15,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -1677,7 +1681,7 @@
     "docs_ex/sdk_python_usage_9": {
       "question/compound-judgment": 0.13,
       "question/undefined-boundary": 0.35,
-      "question/indirection": 0.1,
+      "question/indirection": 0.16,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.08,
       "question/arithmetic": 0.03,
@@ -1691,7 +1695,7 @@
     "docs_ex/sdk_python_usage_11": {
       "question/compound-judgment": 0.14,
       "question/undefined-boundary": 0.35,
-      "question/indirection": 0.1,
+      "question/indirection": 0.15,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -1704,7 +1708,7 @@
     },
     "docs_ex_state_00/primitives_score_3": {
       "question/compound-judgment": 0.77,
-      "question/indirection": 0.3,
+      "question/indirection": 0.11,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.09,
       "question/date-comparison": 0.02,
@@ -1724,7 +1728,7 @@
     },
     "docs_ex_state_00/primitives_score_2": {
       "question/compound-judgment": 0.46,
-      "question/indirection": 0.11,
+      "question/indirection": 0.09,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.03,
@@ -1747,7 +1751,7 @@
     "docs_ex_state_01/introduction_quickstart_2": {
       "question/undefined-boundary": 0.73,
       "question/compound-judgment": 0.21,
-      "question/indirection": 0.13,
+      "question/indirection": 0.07,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.08,
       "question/arithmetic": 0.03,
@@ -1777,12 +1781,12 @@
       "question/unsettled-case": 0.17,
       "question/refers-to-sibling": 0.13,
       "question/answerable-in-code": 0.36,
-      "choice/undetermined-outcome": 0.07,
+      "choice/undetermined-outcome": 0.06,
       "choice/label-contradicts-description": 0.065
     },
     "docs_ex_state_01/introduction_quickstart_1": {
       "question/compound-judgment": 0.35,
-      "question/indirection": 0.14,
+      "question/indirection": 0.09,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.03,
@@ -1824,7 +1828,7 @@
       "query/overlapping-questions": 0.98,
       "question/compound-judgment": 0.14,
       "question/undefined-boundary": 0.14,
-      "question/indirection": 0.35,
+      "question/indirection": 0.23,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.05,
       "question/arithmetic": 0.11,
@@ -1856,7 +1860,7 @@
     "docs_ex_state_02/primitives_noul_1": {
       "question/compound-judgment": 0.13,
       "question/undefined-boundary": 0.15,
-      "question/indirection": 0.37,
+      "question/indirection": 0.23,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.05,
       "question/arithmetic": 0.1,
@@ -1877,7 +1881,7 @@
       "question/generation": 0.61,
       "question/compound-judgment": 0.36,
       "question/undefined-boundary": 0.24,
-      "question/indirection": 0.14,
+      "question/indirection": 0.06,
       "question/double-negative": 0.02,
       "noul/negated-phrasing": 0.15,
       "question/arithmetic": 0.1,
@@ -1895,7 +1899,7 @@
       "query/overlapping-questions": 0.97,
       "question/compound-judgment": 0.12,
       "question/undefined-boundary": 0.36,
-      "question/indirection": 0.1,
+      "question/indirection": 0.16,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -1911,7 +1915,7 @@
     "docs_ex_state_04/sdk_python_api_clients_async_3": {
       "query/overlapping-questions": 0.96,
       "question/compound-judgment": 0.24,
-      "question/indirection": 0.1,
+      "question/indirection": 0.08,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.02,
@@ -1932,7 +1936,7 @@
       "query/overlapping-questions": 0.98,
       "question/compound-judgment": 0.13,
       "question/undefined-boundary": 0.35,
-      "question/indirection": 0.1,
+      "question/indirection": 0.16,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -1948,7 +1952,7 @@
     "docs_ex_state_04/sdk_python_api_clients_sync_1": {
       "query/overlapping-questions": 0.96,
       "question/compound-judgment": 0.23,
-      "question/indirection": 0.09,
+      "question/indirection": 0.07,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.02,
@@ -1962,14 +1966,14 @@
       "question/unsettled-case": 0.33,
       "question/refers-to-sibling": 0.15,
       "question/answerable-in-code": 0.25,
-      "choice/undetermined-outcome": 0.21,
+      "choice/undetermined-outcome": 0.23,
       "choice/label-contradicts-description": 0.27
     },
     "docs_ex_state_04/sdk_python_api_clients_sync_2": {
       "query/overlapping-questions": 0.98,
       "question/compound-judgment": 0.13,
       "question/undefined-boundary": 0.33,
-      "question/indirection": 0.1,
+      "question/indirection": 0.15,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -1985,7 +1989,7 @@
     "docs_ex_state_04/sdk_python_api_clients_sync_3": {
       "query/overlapping-questions": 0.96,
       "question/compound-judgment": 0.23,
-      "question/indirection": 0.1,
+      "question/indirection": 0.07,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.02,
@@ -1999,13 +2003,13 @@
       "question/unsettled-case": 0.33,
       "question/refers-to-sibling": 0.13,
       "question/answerable-in-code": 0.255,
-      "choice/undetermined-outcome": 0.22,
+      "choice/undetermined-outcome": 0.21,
       "choice/label-contradicts-description": 0.235
     },
     "docs_ex_state_04/sdk_python_api_clients_async_0": {
       "question/compound-judgment": 0.12,
       "question/undefined-boundary": 0.32,
-      "question/indirection": 0.09,
+      "question/indirection": 0.16,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -2020,7 +2024,7 @@
     },
     "docs_ex_state_04/sdk_python_api_clients_async_1": {
       "question/compound-judgment": 0.23,
-      "question/indirection": 0.11,
+      "question/indirection": 0.08,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.02,
@@ -2035,7 +2039,7 @@
       "question/unsettled-case": 0.35,
       "question/refers-to-sibling": 0.14,
       "question/answerable-in-code": 0.25,
-      "choice/undetermined-outcome": 0.22,
+      "choice/undetermined-outcome": 0.19,
       "choice/label-contradicts-description": 0.245
     },
     "docs_ex_state_04/state": {
@@ -2044,7 +2048,7 @@
     "docs_ex_state_05/primitives_choice_1": {
       "query/overlapping-questions": 0.98,
       "question/compound-judgment": 0.29,
-      "question/indirection": 0.12,
+      "question/indirection": 0.09,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.03,
@@ -2063,7 +2067,7 @@
     },
     "docs_ex_state_05/primitives_choice_0": {
       "question/compound-judgment": 0.31,
-      "question/indirection": 0.11,
+      "question/indirection": 0.09,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.03,
@@ -2085,7 +2089,7 @@
     },
     "docs_ex_state_06/primitives_choice_2": {
       "question/compound-judgment": 0.14,
-      "question/indirection": 0.21,
+      "question/indirection": 0.15,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.02,
@@ -2099,12 +2103,12 @@
       "question/unsettled-case": 0.44,
       "question/refers-to-sibling": 0.1,
       "question/answerable-in-code": 0.33,
-      "choice/undetermined-outcome": 0.17,
+      "choice/undetermined-outcome": 0.18,
       "choice/label-contradicts-description": 0.075
     },
     "docs_ex_state_06/primitives_choice_3": {
       "question/compound-judgment": 0.16,
-      "question/indirection": 0.2,
+      "question/indirection": 0.1,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.09,
@@ -2119,12 +2123,12 @@
       "question/unsettled-case": 0.76,
       "question/refers-to-sibling": 0.14,
       "question/answerable-in-code": 0.355,
-      "choice/undetermined-outcome": 0.11,
+      "choice/undetermined-outcome": 0.12,
       "choice/label-contradicts-description": 0.065
     },
     "docs_ex_state_06/primitives_choice_4": {
       "question/compound-judgment": 0.19,
-      "question/indirection": 0.14,
+      "question/indirection": 0.1,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.05,
@@ -2139,12 +2143,12 @@
       "question/unsettled-case": 0.67,
       "question/refers-to-sibling": 0.17,
       "question/answerable-in-code": 0.205,
-      "choice/undetermined-outcome": 0.56,
+      "choice/undetermined-outcome": 0.585,
       "choice/label-contradicts-description": 0.08
     },
     "docs_ex_state_06/primitives_choice_5": {
       "question/compound-judgment": 0.27,
-      "question/indirection": 0.19,
+      "question/indirection": 0.11,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.02,
@@ -2158,7 +2162,7 @@
       "question/unsettled-case": 0.39,
       "question/refers-to-sibling": 0.16,
       "question/answerable-in-code": 0.165,
-      "choice/undetermined-outcome": 0.11,
+      "choice/undetermined-outcome": 0.12,
       "choice/label-contradicts-description": 0.165
     },
     "docs_ex_state_06/state": {
@@ -2167,7 +2171,7 @@
     "docs_ex_state_07/primitives_score_1": {
       "query/overlapping-questions": 0.99,
       "question/compound-judgment": 0.48,
-      "question/indirection": 0.3,
+      "question/indirection": 0.16,
       "question/double-negative": 0.04,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.04,
@@ -2186,7 +2190,7 @@
     },
     "docs_ex_state_07/primitives_score_0": {
       "question/compound-judgment": 0.49,
-      "question/indirection": 0.31,
+      "question/indirection": 0.14,
       "question/double-negative": 0.05,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.04,
@@ -2210,7 +2214,7 @@
       "query/overlapping-questions": 0.98,
       "question/compound-judgment": 0.12,
       "question/undefined-boundary": 0.22,
-      "question/indirection": 0.14,
+      "question/indirection": 0.08,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.05,
       "question/arithmetic": 0.03,
@@ -2226,7 +2230,7 @@
     "docs_ex_state_08/sdk_python_4": {
       "query/overlapping-questions": 0.98,
       "question/compound-judgment": 0.28,
-      "question/indirection": 0.16,
+      "question/indirection": 0.12,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.03,
@@ -2246,7 +2250,7 @@
     "docs_ex_state_08/sdk_python_5": {
       "query/overlapping-questions": 0.99,
       "question/compound-judgment": 0.49,
-      "question/indirection": 0.13,
+      "question/indirection": 0.07,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.21,
@@ -2266,7 +2270,7 @@
     "docs_ex_state_08/sdk_python_0": {
       "question/compound-judgment": 0.12,
       "question/undefined-boundary": 0.21,
-      "question/indirection": 0.14,
+      "question/indirection": 0.09,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.05,
       "question/arithmetic": 0.03,
@@ -2281,7 +2285,7 @@
     },
     "docs_ex_state_08/sdk_python_1": {
       "question/compound-judgment": 0.28,
-      "question/indirection": 0.17,
+      "question/indirection": 0.11,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.03,
@@ -2296,12 +2300,12 @@
       "question/unsettled-case": 0.36,
       "question/refers-to-sibling": 0.15,
       "question/answerable-in-code": 0.165,
-      "choice/undetermined-outcome": 0.14,
+      "choice/undetermined-outcome": 0.15,
       "choice/label-contradicts-description": 0.18
     },
     "docs_ex_state_08/sdk_python_2": {
       "question/compound-judgment": 0.51,
-      "question/indirection": 0.13,
+      "question/indirection": 0.07,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.19,
@@ -2327,7 +2331,7 @@
       "question/compound-judgment": 0.82,
       "question/generation": 0.72,
       "question/undefined-boundary": 0.69,
-      "question/indirection": 0.16,
+      "question/indirection": 0.11,
       "question/double-negative": 0.02,
       "noul/negated-phrasing": 0.18,
       "question/arithmetic": 0.06,
@@ -2339,7 +2343,7 @@
     "gold/gold_rate_this_pitch": {
       "question/compound-judgment": 0.87,
       "score/degree-levels": 0.95,
-      "question/indirection": 0.15,
+      "question/indirection": 0.1,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.02,
@@ -2356,7 +2360,7 @@
     "gold/gold_angry_and_refund": {
       "question/compound-judgment": 0.85,
       "question/undefined-boundary": 0.715,
-      "question/indirection": 0.14,
+      "question/indirection": 0.1,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.04,
@@ -2371,7 +2375,7 @@
       "noul/negated-phrasing": 0.95,
       "question/compound-judgment": 0.24,
       "question/undefined-boundary": 0.26,
-      "question/indirection": 0.16,
+      "question/indirection": 0.07,
       "question/double-negative": 0.05,
       "question/arithmetic": 0.07,
       "question/date-comparison": 0.03,
@@ -2384,7 +2388,7 @@
     "gold/gold_numeric_levels": {
       "score/degree-levels": 0.96,
       "question/compound-judgment": 0.47,
-      "question/indirection": 0.12,
+      "question/indirection": 0.06,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.09,
       "question/date-comparison": 0.03,
@@ -2401,7 +2405,7 @@
     "gold/gold_punctual_smart_experienced": {
       "score/multi-dimension": 0.815,
       "question/compound-judgment": 0.9,
-      "question/indirection": 0.11,
+      "question/indirection": 0.12,
       "question/double-negative": 0.09,
       "question/arithmetic": 0.09,
       "question/date-comparison": 0.04,
@@ -2417,7 +2421,7 @@
     "gold/gold_strong_in_python": {
       "question/undefined-boundary": 0.92,
       "question/compound-judgment": 0.695,
-      "question/indirection": 0.23,
+      "question/indirection": 0.28,
       "question/double-negative": 0.02,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.11,
@@ -2432,7 +2436,7 @@
       "question/numeric-representation": 0.98,
       "question/undefined-boundary": 0.89,
       "question/compound-judgment": 0.4,
-      "question/indirection": 0.08,
+      "question/indirection": 0.03,
       "question/double-negative": 0.02,
       "noul/negated-phrasing": 0.11,
       "question/arithmetic": 0.17,
@@ -2446,7 +2450,7 @@
       "question/arithmetic": 0.91,
       "question/compound-judgment": 0.14,
       "question/undefined-boundary": 0.1,
-      "question/indirection": 0.3,
+      "question/indirection": 0.15,
       "question/double-negative": 0.02,
       "noul/negated-phrasing": 0.07,
       "question/date-comparison": 0.02,
@@ -2459,7 +2463,7 @@
       "question/date-comparison": 0.97,
       "question/compound-judgment": 0.38,
       "question/undefined-boundary": 0.25,
-      "question/indirection": 0.48,
+      "question/indirection": 0.09,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.07,
@@ -2472,7 +2476,7 @@
     "gold/gold_convey_urgency": {
       "question/undefined-boundary": 0.8,
       "question/compound-judgment": 0.36,
-      "question/indirection": 0.13,
+      "question/indirection": 0.12,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.07,
       "question/arithmetic": 0.03,
@@ -2485,7 +2489,7 @@
     },
     "gold/gold_skill_levels": {
       "question/compound-judgment": 0.73,
-      "question/indirection": 0.28,
+      "question/indirection": 0.11,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.07,
       "question/date-comparison": 0.03,
@@ -2502,7 +2506,7 @@
     },
     "gold/gold_property_of_property": {
       "question/compound-judgment": 0.78,
-      "question/indirection": 0.9,
+      "question/indirection": 0.95,
       "question/undefined-boundary": 0.15,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.12,
@@ -2518,7 +2522,7 @@
       "question/double-negative": 0.96,
       "question/compound-judgment": 0.1,
       "question/undefined-boundary": 0.07,
-      "question/indirection": 0.2,
+      "question/indirection": 0.08,
       "noul/negated-phrasing": 0.24,
       "question/arithmetic": 0.03,
       "question/date-comparison": 0.03,
@@ -2532,7 +2536,7 @@
       "question/generation": 0.705,
       "question/compound-judgment": 0.1,
       "question/undefined-boundary": 0.07,
-      "question/indirection": 0.34,
+      "question/indirection": 0.46,
       "question/double-negative": 0.01,
       "noul/negated-phrasing": 0.09,
       "question/arithmetic": 0.07,
@@ -2545,7 +2549,7 @@
       "question/generation": 0.945,
       "question/compound-judgment": 0.45,
       "question/undefined-boundary": 0.36,
-      "question/indirection": 0.17,
+      "question/indirection": 0.12,
       "question/double-negative": 0.02,
       "noul/negated-phrasing": 0.12,
       "question/arithmetic": 0.03,
@@ -2557,7 +2561,7 @@
     "gold/gold_contains_personal_data": {
       "question/compound-judgment": 0.2,
       "question/undefined-boundary": 0.18,
-      "question/indirection": 0.17,
+      "question/indirection": 0.07,
       "question/double-negative": 0.03,
       "noul/negated-phrasing": 0.04,
       "question/arithmetic": 0.06,
@@ -2571,7 +2575,7 @@
     "gold/gold_any_python": {
       "question/compound-judgment": 0.15,
       "question/undefined-boundary": 0.37,
-      "question/indirection": 0.22,
+      "question/indirection": 0.23,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.03,
       "question/arithmetic": 0.07,
@@ -2585,7 +2589,7 @@
     "gold/gold_used_python_at_work": {
       "question/compound-judgment": 0.11,
       "question/undefined-boundary": 0.17,
-      "question/indirection": 0.28,
+      "question/indirection": 0.15,
       "question/double-negative": 0.04,
       "noul/negated-phrasing": 0.05,
       "question/arithmetic": 0.05,
@@ -2598,7 +2602,7 @@
     },
     "gold/gold_severity_described": {
       "question/compound-judgment": 0.64,
-      "question/indirection": 0.23,
+      "question/indirection": 0.09,
       "question/double-negative": 0.03,
       "question/arithmetic": 0.05,
       "question/date-comparison": 0.03,
@@ -2615,7 +2619,7 @@
     },
     "gold/gold_pick_the_extraction": {
       "question/compound-judgment": 0.1,
-      "question/indirection": 0.2,
+      "question/indirection": 0.21,
       "question/double-negative": 0.05,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.02,
@@ -2631,7 +2635,7 @@
     },
     "gold/gold_month_extraction": {
       "question/compound-judgment": 0.07,
-      "question/indirection": 0.18,
+      "question/indirection": 0.07,
       "question/double-negative": 0.02,
       "question/arithmetic": 0.04,
       "question/date-comparison": 0.06,

@@ -142,6 +142,14 @@ final class Query
         );
     }
 
+    /** Whether the request carries images, which only their placeholders stand for in the state */
+    public function hasAssets(): bool
+    {
+        $assets = $this->raw['assets'] ?? null;
+
+        return is_array($assets) && $assets !== [];
+    }
+
     public function hasState(): bool
     {
         return $this->state !== null && $this->state !== '' && $this->state !== [];

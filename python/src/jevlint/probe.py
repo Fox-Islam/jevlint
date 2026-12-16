@@ -204,6 +204,9 @@ class Probe:
         if not query.has_state():
             raise JevLintError(Text.of('probe.needs_state'))
 
+        if query.has_assets():
+            raise JevLintError(Text.of('probe.has_images'))
+
         probes: dict[str, QuestionProbe] = {}
         unsendable: list[str] = []
 

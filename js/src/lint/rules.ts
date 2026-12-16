@@ -9,6 +9,7 @@
  * that raises them reads the catalogue
  */
 export const RULES = [
+    'box.noImage',
     'choice.criteriaShape',
     'choice.descriptionNotText',
     'choice.indexLikeOptions',

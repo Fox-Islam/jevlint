@@ -117,6 +117,14 @@ and `catalogue.model` name the version that ran.
 In the catalogue a check carries `since`, `until`, both or neither. A check with neither is a
 rule for every version the file covers, and one written for no version it covers fails the load.
 
+## Images and `box` questions
+
+jevlint does not send images. A query carrying `assets` keeps the checks that read a question and
+leaves out the ones that read the state, with a skipped note, because all they would see is the
+placeholder. A `box` question is accepted from Jev 1.14 on, reported as an unknown type before
+that, and put to no check that asks Jev. One in a query with no `assets` is an error, because Jev
+answers it with a box all the same. `probe` refuses a query carrying `assets`.
+
 ## Which checks emit a patch
 
 The shape rules, because the right shape is arithmetic on what you wrote:

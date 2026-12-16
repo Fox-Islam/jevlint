@@ -108,11 +108,11 @@ export class ReviewedQuestion {
         const phrases = Text.list('words.catch_all_phrases');
 
         for (const [, description] of this.entries()) {
-            if (typeof description !== 'string') {
+            if (typeof description !== 'string' && (typeof description !== 'object' || description === null)) {
                 continue;
             }
 
-            const text = description.toLowerCase();
+            const text = (typeof description === 'string' ? description : Json.inline(description)).toLowerCase();
 
             if (phrases.some((phrase) => text.includes(phrase))) {
                 return true;
@@ -120,6 +120,15 @@ export class ReviewedQuestion {
         }
 
         return false;
+    }
+
+    /**
+     * Whether this asks where something is in an image, which Jev answers from
+     * 1.14 on. It is not one of the primitives, because no check that asks Jev
+     * was measured on one
+     */
+    isBox(): boolean {
+        return this.type === 'box';
     }
 
     isKnownType(): boolean {

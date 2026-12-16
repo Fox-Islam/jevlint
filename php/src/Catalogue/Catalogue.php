@@ -172,13 +172,13 @@ final class Catalogue
         // does not exist narrows the check to nothing. The guard in Check rejects
         // an empty list with that reasoning and then accepts any string.
         foreach ($checks as $check) {
-            $unknown = array_values(array_diff($check->appliesTo, [...ReviewedQuestion::PRIMITIVES, '*']));
+            $unknown = array_values(array_diff($check->appliesTo, [...ReviewedQuestion::PRIMITIVES, 'box', '*']));
 
             if ($unknown !== []) {
                 throw JevLintException::of(JevLintException::CATALOGUE, Text::of('catalogue.unknown_primitive', [
                         'id' => $check->id,
                         'primitive' => $unknown[0],
-                        'primitives' => implode(', ', ReviewedQuestion::PRIMITIVES),
+                        'primitives' => implode(', ', [...ReviewedQuestion::PRIMITIVES, 'box']),
                     ]));
             }
         }

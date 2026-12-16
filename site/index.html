@@ -138,35 +138,35 @@ low on its broken one, which is the <code>inverted</code> verdict, and the run f
 </thead>
 <tbody>
 <tr>
-<td><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13#literal-reading">Literal reading</a></td>
+<td><a href="https://docs.typesafe.ai/model-jaggedness#literal-reading">Literal reading</a></td>
 <td><code>question/undefined-boundary</code>, <code>question/unsettled-case</code></td>
 </tr>
 <tr>
-<td><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13#math-and-numbers">Math and numbers</a></td>
+<td><a href="https://docs.typesafe.ai/model-jaggedness#math-and-numbers">Math and numbers</a></td>
 <td><code>question/arithmetic</code>, <code>question/numeric-representation</code></td>
 </tr>
 <tr>
-<td><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13#date-and-time-comparison">Date and time</a></td>
+<td><a href="https://docs.typesafe.ai/model-jaggedness#date-and-time-comparison">Date and time</a></td>
 <td><code>question/date-comparison</code></td>
 </tr>
 <tr>
-<td><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13#indirection">Indirection</a></td>
+<td><a href="https://docs.typesafe.ai/model-jaggedness#indirection">Indirection</a></td>
 <td><code>question/indirection</code>, <code>question/double-negative</code></td>
 </tr>
 <tr>
-<td><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13#large-state-full-of-irrelevant-detail">Large state</a></td>
+<td><a href="https://docs.typesafe.ai/model-jaggedness#large-state-full-of-irrelevant-detail">Large state</a></td>
 <td><code>state/irrelevant-field</code></td>
 </tr>
 <tr>
-<td><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13#adversarial-content">Adversarial content</a></td>
+<td><a href="https://docs.typesafe.ai/model-jaggedness#adversarial-content">Adversarial content</a></td>
 <td><code>state/adversarial-content</code></td>
 </tr>
 <tr>
-<td><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13#contradictory-instructions-and-criteria">Contradictory criteria</a></td>
+<td><a href="https://docs.typesafe.ai/model-jaggedness#contradictory-instructions-and-criteria">Contradictory criteria</a></td>
 <td><code>question/criteria-contradiction</code>, <code>question/criteria-off-topic</code>, <code>noul/negated-phrasing</code></td>
 </tr>
 <tr>
-<td><a href="https://docs.typesafe.ai/model-jaggedness/jev-1.13#generation">Generation</a></td>
+<td><a href="https://docs.typesafe.ai/model-jaggedness#generation">Generation</a></td>
 <td><code>question/generation</code></td>
 </tr>
 <tr>
@@ -447,7 +447,7 @@ jevlint check query.json --all                    # also show the checks that ra
 jevlint check query.json --show-accepted          # and the ones your config accepts
 jevlint check query.json --brief                  # one line per finding
 jevlint check query.json --format=json            # the report as JSON
-jevlint check query.json --jev=1.13               # the rules written for that Jev build
+jevlint check query.json --jev=1.16               # the rules written for that Jev build
 jevlint --version                                 # the tool and the catalogue it loads
 jevlint probe query.json --strict                 # fail when a rewrite moves an answer
 </code></pre>
@@ -455,7 +455,7 @@ jevlint probe query.json --strict                 # fail when a rewrite moves an
 <code>--static-only</code> would otherwise spend money on a run you believed was free. A trigger outside
 0.3 to 0.95 is refused at load for the same reason - a catalogue that fires on everything and
 one that works produce reports of the same shape.</p>
-<p>Every <code>check</code> report carries the catalogue that produced it, as <code>catalogue v1 &lt;fingerprint&gt; for jev-1.13</code>. The fingerprint is a hash of the whole catalogue file, so two reports can be
+<p>Every <code>check</code> report carries the catalogue that produced it, as <code>catalogue v1 &lt;fingerprint&gt; for jev-1.16</code>. The fingerprint is a hash of the whole catalogue file, so two reports can be
 compared and an edited rule set is visible instead of inferred. It moves when a hint is reworded
 too, which is a difference that changes no finding: <code>jevlint --version --format=json</code> also
 carries <code>asked</code>, a digest over what the checks put to Jev, and that is the one to compare when
@@ -466,14 +466,18 @@ than one entry in <code>answered_by</code> means one run was not answered by one
 checks, so its output carries no catalogue.</p>
 <h2 id="which-jev-build-the-rules-are-for">Which Jev build the rules are for</h2>
 <p>A defect belongs to a build, so the checks are versioned with Jev. Every run resolves one
-version: <code>--jev</code>, then <code>jev</code> in the config, then <code>latest</code>. <code>jevlint --version</code> lists what the
-catalogue covers, and a version it holds nothing for is refused.</p>
-<pre><code class="language-sh">jevlint check query.json --jev=1.13   # the rules written for that build
+version: <code>--jev</code>, then <code>jev</code> in the config, then <code>latest</code>. The catalogue covers 1.13, 1.14 and
+1.16, and a version it holds nothing for is refused.</p>
+<pre><code class="language-sh">jevlint check query.json --jev=1.16   # the rules written for that build
 </code></pre>
-<pre><code class="language-json">{ &quot;jev&quot;: &quot;1.13&quot; }
+<pre><code class="language-json">{ &quot;jev&quot;: &quot;1.16&quot; }
 </code></pre>
-<p>A query pinning its own build with <code>&quot;model&quot;: &quot;jev-1.13&quot;</code> gets a note where the run resolved a
-different one. The pin does not change the version. <a href="output.html">Output</a> has the
+<p>A query pinning its own build with <code>&quot;model&quot;: &quot;jev-1.16.0&quot;</code> gets a note where the run resolved a
+different one. The pin does not change the version.</p>
+<p><code>latest</code> is the newest version the catalogue covers, which is not always what <code>jev-latest</code>
+answers as: on 2026-12-16 that was <code>jev-1.14.0</code>, and 1.16 answered to <code>jev-preview</code>. The checks
+are asked through <code>jev-latest</code> unless <code>--model=jev-1.16.0</code> pins them, or
+<code>--openrouter --model=typesafe/jev-1.16</code> through OpenRouter. <a href="output.html">Output</a> has the
 rest: what a skipped note carries, and how <code>since</code> and <code>until</code> narrow a check to a range.</p>
 <h2 id="accepting-a-finding">Accepting a finding</h2>
 <p>A finding you have read and disagree with goes in <code>.jevlint.json</code>, beside the query or in the

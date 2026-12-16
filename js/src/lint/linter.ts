@@ -253,23 +253,29 @@ export class Linter {
      * build this query never reaches
      */
     private noteVersion(query: Query, report: Report): void {
-        const named = query.model === null ? null : /^jev-(\d+(?:\.\d+)*)$/.exec(query.model);
+        const named = query.model === null ? null : /^(?:typesafe\/)?jev-(\d+(?:\.\d+)*)$/.exec(query.model);
 
-        if (named === null || named[1] === this.settings.catalogue.jev) {
+        if (named === null) {
             return;
         }
 
-        // `--jev` only takes a version the catalogue covers, and a build id
-        // carrying a patch number - `jev-1.13.0` is what the API answers for
-        // `jev-latest` - is not one, so telling every reader to pass it sent
-        // half of them to a flag that refuses the value they would pass.
-        const covered = this.settings.catalogue.versions.includes(named[1] ?? '');
+        // The catalogue is versioned by the first two parts, so `jev-1.16.0` and
+        // OpenRouter's `typesafe/jev-1.16` are both checked by the rules for 1.16.
+        const version = (named[1] ?? '').split('.').slice(0, 2).join('.');
+
+        if (version === this.settings.catalogue.jev) {
+            return;
+        }
+
+        // `--jev` only takes a version the catalogue covers, so a reader is not
+        // sent to a flag that refuses the value they would pass.
+        const covered = this.settings.catalogue.versions.includes(version);
 
         const about = {
             source: query.source,
             model: query.model ?? '',
             jev: this.settings.catalogue.jev,
-            named: named[1] ?? '',
+            named: version,
         };
 
         report.note(covered

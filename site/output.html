@@ -158,6 +158,12 @@ leaves checks out, the report carries a skipped note, the same as <code>--only</
 and <code>catalogue.model</code> name the version that ran.</p>
 <p>In the catalogue a check carries <code>since</code>, <code>until</code>, both or neither. A check with neither is a
 rule for every version the file covers, and one written for no version it covers fails the load.</p>
+<h2 id="images-and-box-questions">Images and <code>box</code> questions</h2>
+<p>jevlint does not send images. A query carrying <code>assets</code> keeps the checks that read a question and
+leaves out the ones that read the state, with a skipped note, because all they would see is the
+placeholder. A <code>box</code> question is accepted from Jev 1.14 on, reported as an unknown type before
+that, and put to no check that asks Jev. One in a query with no <code>assets</code> is an error, because Jev
+answers it with a box all the same. <code>probe</code> refuses a query carrying <code>assets</code>.</p>
 <h2 id="which-checks-emit-a-patch">Which checks emit a patch</h2>
 <p>The shape rules, because the right shape is arithmetic on what you wrote:
 <code>noul/criteria-shape</code>, <code>choice/criteria-shape</code>, <code>score/criteria-shape</code> and

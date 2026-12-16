@@ -635,14 +635,14 @@ class Catalogue:
         # `applies_to` is matched against a question's type, so a primitive that
         # does not exist narrows the check to nothing.
         for check in checks:
-            allowed = [*PRIMITIVES, '*']
+            allowed = [*PRIMITIVES, 'box', '*']
             unknown = [primitive for primitive in check.applies_to if primitive not in allowed]
 
             if len(unknown) > 0:
                 raise JevLintError.of(JevLintError.CATALOGUE, Text.of('catalogue.unknown_primitive', {
                     'id': check.id,
                     'primitive': unknown[0],
-                    'primitives': ', '.join(PRIMITIVES),
+                    'primitives': ', '.join([*PRIMITIVES, 'box']),
                 }))
 
         # A `supersedes` naming nothing drops the suppression it was written for,

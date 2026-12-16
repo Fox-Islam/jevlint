@@ -1,5 +1,10 @@
-"""Precision and recall per check, against the labelled corpus"""
-import hashlib, json, pathlib, subprocess, collections
+"""Precision and recall per check, against the labelled corpus.
+
+    python3 corpus/measure.py [--scores=corpus/scores-1.16.json]
+"""
+import hashlib, json, pathlib, subprocess, sys, collections
+
+_scores = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--scores=')), 'corpus/scores.json')
 
 _catalogue = pathlib.Path('checks/catalogue.json').read_bytes()
 cat = json.loads(_catalogue)
@@ -13,7 +18,7 @@ _catalogue_asked = json.loads(subprocess.run(
     ['php', 'php/bin/jevlint', '--version', '--format=json'],
     capture_output=True, text=True).stdout)['catalogue']['asked']
 
-_raw = json.loads(pathlib.Path('corpus/scores.json').read_text())
+_raw = json.loads(pathlib.Path(_scores).read_text())
 # The file gained a catalogue stamp; older ones are the bare mapping.
 scored = _raw['scores'] if 'scores' in _raw else _raw
 _stamp = _raw.get('catalogue', {}) if 'scores' in _raw else {}

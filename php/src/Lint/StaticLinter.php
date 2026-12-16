@@ -36,6 +36,7 @@ final class StaticLinter
      * @var list<string>
      */
     public const RULES = [
+        'box.noImage',
         'choice.criteriaShape',
         'choice.descriptionNotText',
         'choice.indexLikeOptions',
@@ -69,6 +70,9 @@ final class StaticLinter
     /** What the API takes, as `Too many choices. Must have at most 255 choices.` on a 400 */
     private const MOST_OPTIONS = 255;
 
+    /** The first Jev version that answers a `box` question */
+    private const FIRST_WITH_BOX = '1.14';
+
     /** The largest number a JavaScript object treats as an array index */
     private const LARGEST_INDEX = 4294967294;
 
@@ -87,7 +91,7 @@ final class StaticLinter
         $this->queryRules($query, $report);
 
         foreach ($query->questions as $question) {
-            $this->questionRules($question, $report);
+            $this->questionRules($question, $query->hasAssets(), $report);
         }
     }
 
@@ -150,9 +154,10 @@ final class StaticLinter
         }
 
         // A request naming no build at all makes no claim about one, and the
-        // report names the build it ran against. An alias claims a build and
-        // resolves to a different one the day a newer lands.
-        if (is_string($query->model) && preg_match('/^jev-\d+(?:\.\d+)*$/', $query->model) !== 1) {
+        // report names the build it ran against. An alias moves the day a newer
+        // build lands. TypeSafe names a build `jev-1.13.0` and OpenRouter names the
+        // same one `typesafe/jev-1.13`, and neither takes the other's form.
+        if (is_string($query->model) && preg_match('~^(?:jev-\d+\.\d+\.\d+|typesafe/jev-\d+\.\d+)$~', $query->model) !== 1) {
             $this->raise(
                 'query.floatingModel',
                 'query',
@@ -161,7 +166,7 @@ final class StaticLinter
             );
         }
 
-        $extra = array_values(array_diff(array_keys($query->raw), ['state', 'questions', 'model']));
+        $extra = array_values(array_diff(array_keys($query->raw), ['state', 'questions', 'model', 'assets']));
 
         if ($extra !== []) {
             // The keys as pointers, not only inside the sentence. An error whose
@@ -197,9 +202,11 @@ final class StaticLinter
         }
     }
 
-    private function questionRules(ReviewedQuestion $question, Report $report): void
+    private function questionRules(ReviewedQuestion $question, bool $hasImages, Report $report): void
     {
-        if (! $question->isKnownType()) {
+        $box = $question->isBox() && version_compare($this->catalogue->jev, self::FIRST_WITH_BOX, '>=');
+
+        if (! $question->isKnownType() && ! $box) {
             $this->raise('question.unknownType', $question->id, $report, Text::of('evidence.found_quoted', ['what' => $question->type]));
 
             return;
@@ -222,6 +229,17 @@ final class StaticLinter
                     Patch::LOSSLESS,
                 ),
             );
+        }
+
+        // A box takes no criteria, and its instructions name a thing to find
+        // instead of asking, so none of the rules below are about one.
+        if ($box) {
+            // Every image is listed in `assets`, whichever string refers to it.
+            if (! $hasImages) {
+                $this->raise('box.noImage', $question->id, $report);
+            }
+
+            return;
         }
 
         // `criteria` present but neither a list nor a map: a comma-separated string
@@ -373,7 +391,7 @@ final class StaticLinter
 
         $notText = array_values(array_filter(
             $criteria,
-            static fn (mixed $value): bool => $value !== null && ! is_string($value),
+            static fn (mixed $value): bool => is_scalar($value) && ! is_string($value),
         ));
 
         if ($notText !== []) {
@@ -449,19 +467,6 @@ final class StaticLinter
             if (! array_key_exists('criteria', $question->raw)) {
                 $this->raise('score.noCriteria', $question->id, $report);
             }
-
-            return;
-        }
-
-        $structured = array_values(array_filter($criteria, is_array(...)));
-
-        if ($structured !== []) {
-            $this->raise(
-                'score.levelsNotText',
-                $question->id,
-                $report,
-                Text::of('evidence.found', ['what' => Json::inline($structured[0])]),
-            );
 
             return;
         }
@@ -542,6 +547,22 @@ final class StaticLinter
 
         if (count($wordless) === count($levels)) {
             $this->raise('score.numericLevels', $question->id, $report, Text::of('evidence.levels', ['levels' => implode(', ', array_map(strval(...), $levels))]));
+
+            return;
+        }
+
+        $notText = array_values(array_filter(
+            $levels,
+            static fn (mixed $level): bool => ! is_string($level) && ! is_array($level),
+        ));
+
+        if ($notText !== []) {
+            $this->raise(
+                'score.levelsNotText',
+                $question->id,
+                $report,
+                Text::of('evidence.found', ['what' => Json::inline($notText[0])]),
+            );
         }
     }
 

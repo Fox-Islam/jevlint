@@ -38,7 +38,12 @@
 <tr>
 <td><code>scores.json</code></td>
 <td>what every check put on every one of them</td>
-<td>runs of <code>harvest.py</code>, 1173 calls so far</td>
+<td>runs of <code>harvest.py</code>, 1347 calls so far</td>
+</tr>
+<tr>
+<td><code>scores-1.16.json</code></td>
+<td>the same, asked of <code>jev-1.16.0</code></td>
+<td>runs of <code>harvest.py --model=jev-1.16.0</code>, 266 calls</td>
 </tr>
 <tr>
 <td><code>build.py</code></td>
@@ -181,6 +186,16 @@
 <td>the language each FLORES-200 file holds</td>
 </tr>
 <tr>
+<td><code>dates.py</code></td>
+<td>Jev's own answers to twelve kinds of date question</td>
+<td>generated from a seed, answers computed</td>
+</tr>
+<tr>
+<td><code>indirection.py</code></td>
+<td><code>question/indirection</code> on chains of lookups and on plain details</td>
+<td>written here, labelled by construction</td>
+</tr>
+<tr>
 <td><code>drift.py</code></td>
 <td>how far a re-harvest moved the readings, and which verdicts changed</td>
 <td>-</td>
@@ -205,6 +220,7 @@
 <pre><code class="language-sh">python3 corpus/build.py                # the three source files into the query files in local/corpus
 python3 corpus/harvest.py [path/to/.env]   # score them, 250 calls
 python3 corpus/measure.py              # recall on the gold negatives, firing rate on the rest
+python3 corpus/measure.py --scores=corpus/scores-1.16.json   # the same on Jev 1.16
 python3 corpus/drift.py                # this harvest against the one it replaced
 </code></pre>
 <pre><code class="language-sh">python3 corpus/squad.py --items=40    # one call per item, balanced across the two labels
@@ -247,6 +263,8 @@ python3 corpus/locators.py            # each pick locator over its own broken ex
 python3 corpus/undetermined.py        # a Choice over a hidden draw, against the Choice questions the corpus holds
 python3 corpus/second.py              # the cleared_by and fired_by questions, beside the checks they overrule
 python3 corpus/sums.py                # generated sums by operation and size, three ways each
+python3 corpus/dates.py --model=jev-1.16.0         # which date questions Jev gets right
+python3 corpus/indirection.py --model=jev-1.16.0   # chains of lookups against plain details
 python3 corpus/borderline.py --items=12   # an edge planted in a paragraph, six arms over each
 python3 corpus/flores.py --items=12   # one spare field per arm, the same sentences in another language
 </code></pre>

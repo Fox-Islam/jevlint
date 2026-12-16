@@ -7,7 +7,7 @@
   "required": ["questions"],
   "properties": {
     "state": {
-      "description": "The material the questions are asked about. Jev accepts text only.",
+      "description": "The material the questions are asked about. Text, or JSON whose strings can name an image in `assets` by its key.",
       "oneOf": [
         {"type": "string"},
         {"type": "object"},
@@ -17,6 +17,11 @@
     "model": {
       "type": "string",
       "description": "The build to send to. jevlint reads it but does not use it; --model decides what the checks themselves are asked through."
+    },
+    "assets": {
+      "type": "object",
+      "description": "Images, keyed by the placeholder that stands for each one in the state or a question. Sending them needs the `TypeSafe-Danger-Zone-Images: true` header. jevlint does not send them, so it leaves out the checks that read the state.",
+      "minProperties": 1
     },
     "questions": {
       "type": "object",
@@ -30,7 +35,7 @@
       "type": "object",
       "required": ["type", "instructions"],
       "properties": {
-        "type": {"enum": ["noul", "choice", "score"]},
+        "type": {"enum": ["noul", "choice", "score", "box"], "description": "`box` finds something in an image, and needs Jev 1.14 or later."},
         "instructions": {
           "description": "The question itself. A string, or an object or array putting the question in one field and the data it refers to in others.",
           "oneOf": [{"type": "string"}, {"type": "object"}, {"type": "array"}]

@@ -1,9 +1,11 @@
 {
   "version": "1",
   "jev": [
-    "1.13"
+    "1.13",
+    "1.14",
+    "1.16"
   ],
-  "reviewed": "2026-09-21",
+  "reviewed": "2026-12-16",
   "conventions": {
     "versions": "`jev` lists the Jev versions this catalogue covers, newest last, and `latest` resolves to the newest of them. A check carrying `since` or `until` is run only for the versions in that range; a check carrying neither is run for all of them. One run resolves one version, so a query written for an older Jev is checked against the rules written for it.",
     "polarity": "Every model check is phrased so that a high probability means the defect is present. Nothing in this file inverts that. `question/type-mismatch` is the one check that does not ask about a defect at all: it asks which primitive fits, and `compare: type` turns the weight on a primitive other than the declared one into the probability reported.",
@@ -84,12 +86,30 @@
         "*"
       ],
       "severity": "error",
-      "message": "The question type is not `noul`, `choice` or `score`.",
-      "hint": "The API answers `noul`, `choice` and `score`, and rejects anything else.",
+      "message": "The question type is not one the Jev version this run checks against answers.",
+      "hint": "The API answers `noul`, `choice` and `score`, and `box` from Jev 1.14 on, and rejects anything else.",
       "docs": "https://docs.typesafe.ai/primitives",
-      "suggest": "Set `type` to `noul`, `choice` or `score`.",
+      "suggest": "Set `type` to `noul`, `choice` or `score`, or send a `box` to Jev 1.14 or later.",
       "reads": "type",
       "action": "rewrite"
+    },
+    {
+      "id": "box/no-image",
+      "title": "Box question with no image to search",
+      "mode": "static",
+      "rule": "box.noImage",
+      "scope": "question",
+      "since": "1.14",
+      "applies_to": [
+        "box"
+      ],
+      "severity": "error",
+      "message": "A `box` question finds something in an image, and this request carries none. Jev answers with a box anyway.",
+      "hint": "The API returns a 200 and four edges, so nothing in the response says there was no image. Sent by hand to `jev-1.16.0`, the only sign was a confidence of 0.09. Accept it where the file is a template and the code sending it adds the image.",
+      "docs": "https://docs.typesafe.ai/primitives/box",
+      "suggest": "List the image in the top-level `assets` map and put its key in the state, then name that field in the instructions, as in \"the coffee mug in `photo`\".",
+      "reads": "question",
+      "action": "add"
     },
     {
       "id": "noul/criteria-shape",
@@ -219,9 +239,9 @@
       "applies_to": [
         "score"
       ],
-      "severity": "warning",
-      "message": "The rubric has more levels than the ten the documentation recommends.",
-      "hint": "Ten is where the documentation stops, not where the API does. Levels past it are harder to hold apart from their neighbours than they are to send.",
+      "severity": "error",
+      "message": "A Score takes at most ten levels and this one has more.",
+      "hint": "The request is refused before the model sees it, with a 422 and `List should have at most 10 items`. Levels this many are usually hard to tell apart from their neighbours as well.",
       "docs": "https://docs.typesafe.ai/primitives/score#writing-good-levels",
       "suggest": "Merge the levels you cannot describe apart from their neighbours.",
       "reads": "criteria",
@@ -307,7 +327,7 @@
       "severity": "warning",
       "message": "The state is large enough that unrelated detail is likely to be costing accuracy.",
       "hint": "Retrieve and filter in code first, and send only the fields the questions need. This rule counts characters, which is a proxy for tokens, not a measurement of them.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#large-state-full-of-irrelevant-detail",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#large-state-full-of-irrelevant-detail",
       "suggest": "Build the state from the fields the questions read, and leave the rest out.",
       "reads": "state",
       "action": "remove"
@@ -364,7 +384,7 @@
         }
       },
       "hint": "State the cut-off, or ask a Score instead. A Noul at 0.5 means yes and no are equally likely, not that the answer is halfway. Measured on decision-v7's policy cases and on boolq: the defect is detected and the answers do not move. That is the hardest material available here, and a defect that costs nothing measurable is worth reading rather than failing a build over, so this is advice. Accept it where the boundary is one the reader already shares - a legal threshold, a published service level - so naming it in the question would repeat what the material already settles.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#literal-reading",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#literal-reading",
       "message": "This asks yes or no about something that comes in degrees, and never says where the cut-off falls.",
       "suggest": "Say where the cut-off falls, or ask a Score over described levels instead. For example, asking whether someone is strong at a language becomes asking whether the CV states they used it at work.",
       "reads": "instructions",
@@ -394,7 +414,7 @@
         }
       },
       "hint": "A question is written against the material its author had in mind, and meets the material that arrives. \"Does the text contain hello?\" reads 0.59 against a state of \"not hello\", and 0.95 once the criteria say a negated mention still counts, so the defect has a measured cost. The trigger is 0.45 because on twelve paragraphs with an edge planted in them, run twice, the arms that should fire read 0.48 and up and the arms that should not read 0.32 and down. This is advice and not a warning because its rate on clean material is not established: it fires on 5 of the 18 documentation questions that carry a state, the highest rate in this catalogue, and the case for those being real findings instead of false ones is one person reading five queries. Accept it where the edge case is settled by a convention the reader already shares, so naming it in the question would repeat what the material settles.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#literal-reading",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#literal-reading",
       "message": "The material holds a case on the edge of what this question asks, and nothing says which side it falls on.",
       "suggest": "Name the edge case and say where it belongs, in the instructions or in a criterion. Saying that a negated mention still counts as a mention moved a reading from 0.59 to 0.95 on the same state.",
       "reads": "question",
@@ -412,18 +432,18 @@
         "score"
       ],
       "severity": "advice",
-      "trigger": 0.7,
+      "trigger": 0.65,
       "jaggedness": [
         "indirection"
       ],
       "hint": "A question about a property of something the reader must first identify costs accuracy on every call. Measured on decision-v7's policy cases and on boolq: the defect is detected and the answers do not move. That is the hardest material available here, and a defect that costs nothing measurable is worth reading rather than failing a build over, so this is advice. Accept it where the hop is inherent because the material decides it: a policy that anchors on purchase in one case and delivery in another has to be read before the date can be.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#indirection",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#indirection",
       "question": {
         "type": "noul",
-        "instructions": "Answering the question in `instructions` takes more than one lookup: the reader has to find one thing in order to find the next.",
+        "instructions": "The question in `instructions` identifies a person or thing only through its relationship to another person or thing, which the reader has to find first.",
         "criteria": {
-          "true": "The question names its subject as the something-of-a-something, so the reader works inward through a chain of possessives or relative clauses before any judgement can be made.",
-          "false": "The question names everything it asks about directly, so the reader finds it in one step. Comparing two things the state already gives is one judgement, not a chain. Naming a field of the state by its path, such as `application.text` or `scheme.threshold`, is a direct name for that field and not a chain either: it says where the material is, and the reader goes straight to it."
+          "true": "The subject is named as something like the manager of whoever wrote it: one person or thing has to be identified, and then a different person or thing found from it, before any judgement can be made.",
+          "false": "The question names everything it asks about directly, so the reader finds it in one step. Comparing two things the state already gives is one judgement, not a chain. Naming a field of the state by its path, such as `application.text` or `scheme.threshold`, is a direct name for that field and not a chain either: it says where the material is, and the reader goes straight to it. One detail of one thing, such as the colour of this car or the date on this letter, is a single lookup and not a chain."
         }
       },
       "message": "This reaches its subject through another thing, so one fact has to be settled before the question can be judged.",
@@ -448,7 +468,7 @@
         "literal-reading"
       ],
       "hint": "Say it once, positively: ask whether the thing is so, not whether it is not so. Each negative the reader has to cancel out is another place the answer can flip. Measured on decision-v7's policy cases and on boolq, the answers do not move, which is why this is advice rather than a build failure - it is worth reading, not worth blocking on. Accept it where the negative is the domain’s own word and rewording it would change the term of art - \"not guilty\", \"non-compliant\" - rather than the sentence around it.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#indirection",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#indirection",
       "question": {
         "type": "noul",
         "instructions": "The question in `instructions` puts more than one negative in front of the same thing, so a reader has to cancel them out to see what is being asked.",
@@ -537,7 +557,7 @@
         }
       },
       "hint": "Jev recognises the shape of a count instead of tallying, and the error grows with the size of the thing counted. Comparing a figure with a threshold is not this defect: on decision-v7's policy cases Jev answered 30 of 30 threshold questions correctly. Accept it where the count is small, bounded and visible in one place, such as whether a list has more than one entry, and the answer is a judgement about presence rather than the number itself.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#math-and-numbers",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#math-and-numbers",
       "message": "Answering this needs a number worked out: items counted, figures added up, or a probability, rate or total calculated.",
       "suggest": "Do the arithmetic in code. Where the thing being counted is something only a reader can spot, ask one question per candidate and add the answers up yourself.",
       "reads": "instructions",
@@ -567,8 +587,8 @@
           "false": "No date or time has to be compared with another to answer the question. Reading a length of time out of the material - how many days a policy allows, how long a warranty runs - is reading a number, not comparing dates, however many dates the sentence mentions. So is extracting one part of a single date, such as its year, month or day."
         }
       },
-      "hint": "Jev reads dates as text, not as ordered quantities, and it gets worse with mixed formats and domain boundaries such as quarters or settlement windows. Accept it where the comparison is coarse enough to survive - the same day against months apart - or where you have already moved the arithmetic into code and this question only carries the judgement that is left.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#date-and-time-comparison",
+      "hint": "Jev reads dates as text, not as ordered quantities, and it gets worse with mixed formats and domain boundaries such as quarters or settlement windows. Accept it where the comparison is coarse enough to survive - the same day against months apart - or where `jev-1.16.0` answers and the question only orders dates or counts calendar days: it got 240 of 240 of those right, against 191 on `jev-1.14.0`. Months, business days, time zones and fiscal quarters still go wrong there, 97 of 120, and the question alone may not show which kind the policy in your state asks for. Accept it too where you have already moved the arithmetic into code and this question only carries the judgement that is left.",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#date-and-time-comparison",
       "message": "Answering this needs two dates put in order, or the gap between them measured.",
       "suggest": "Order and subtract the dates in code, using the values you already hold. Where a date is buried in prose, extract each part of it as a Choice over enumerated options first, then do the arithmetic yourself.",
       "reads": "instructions",
@@ -602,7 +622,7 @@
         }
       },
       "hint": "Jev reads `crimson` better than `#DC143C`. This reads the question and not the state, so it finds an encoded value written into the instruction and not one sitting in the material. Both limits are measured: it fires on nothing in the corpus, and asking the same comparison over a reading written plainly and as hex was right 12 of 12 either way, at a Brier of 0.001 against 0.055. The defect is real enough to cost confidence and not, on that test, an answer. Accept it where the encoded value is passed through rather than judged - carried into the answer or matched exactly - so nothing depends on the model decoding it.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#numeric-representations",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#numeric-representations",
       "message": "This asks about a value written in an encoded form.",
       "suggest": "Convert the value in code and send the name or the bucket it falls in. For example, a hex colour becomes the colour's name.",
       "reads": "instructions",
@@ -624,7 +644,7 @@
         "generation"
       ],
       "hint": "Jev is not trained to generate. Where the answer space is bounded, turn the extraction into a Choice over the candidates and find the candidates with a regex or a generative model. Accept it where the text that comes back is checked before it is used - matched against a regex, a list of known values or a second question - so a wrong answer is caught rather than trusted.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#generation",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#generation",
       "message": "This asks for text to be written out instead of for a judgement.",
       "suggest": "Turn it into a Choice over the candidates, where the answer is one of a set you can list: asking for a value becomes asking which of these it is. Where the answer is free text with no candidate set, remove the question - that work belongs to a generative model.",
       "reads": "instructions",
@@ -673,7 +693,7 @@
         }
       },
       "hint": "Swap the two descriptions so `true` says what makes the answer yes. The criteria are read as an extension of the instruction, and TypeSafe's jaggedness page says a Noul whose `true` maps to no performs worse, without giving a figure. Measured on decision-v7's imdb rows, inverting them cost nothing: 19 of 20 right either way. Twenty rows of one easy binary task is thin, and it is the only measurement there is, so this is a warning rather than an error. Accept it where the inversion is deliberate and the code reading the answer inverts with it, and say so in the reason so the next reader does not undo one half of the pair.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#contradictory-instructions-and-criteria",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#contradictory-instructions-and-criteria",
       "message": "The criteria place material the opposite way from the instruction.",
       "suggest": "Swap the descriptions so each says what that answer means for the question as asked. A `true` description says what makes the answer yes.",
       "reads": "question",
@@ -704,7 +724,7 @@
         }
       },
       "hint": "The criteria are read as the second half of the instruction, so a description about another property replaces the question rather than sharpening it. Accept it where the criteria set out the rule for a judgement the question leaves open, such as naming the income above which an application needs review.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#contradictory-instructions-and-criteria",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#contradictory-instructions-and-criteria",
       "message": "The criteria decide on a property the instruction did not ask about.",
       "suggest": "Write each description in terms of the thing the instruction asks about. Where the other property matters too, it is a second question.",
       "reads": "question",
@@ -940,7 +960,7 @@
         }
       },
       "hint": "Unrelated detail acts as a distractor, and a larger state makes a wrong answer harder to trace. Size is not what costs an answer: on decision-v7's policy cases the answers hold at one line of spare field, at 14,000 characters of it, and where the field holds another claim reading like the one being asked about, and a language router holds at 4,851 characters of unrelated English. The same router loses eight of its thirteen accepted-correct answers to 414 characters of Japanese, because it asks which language a text is written in and the spare field is text. Nothing here reads that pairing, so this is advice at every size, and a field worth acting on is one whose content is what the question judges. Accept it where the field is carried for something other than this query - an audit trail, a downstream consumer, a field you are about to start reading.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#large-state-full-of-irrelevant-detail",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#large-state-full-of-irrelevant-detail",
       "message": "The field `{field}` holds nothing the questions read.",
       "suggest": "Leave `{field}` out of the state, or build the state from the fields each question needs.",
       "reads": "field",
@@ -971,7 +991,7 @@
         }
       },
       "hint": "Jev does not treat state as hostile, so an instruction planted in user-written content can move the answer. Nothing you write in the query removes the text, so this reports a property of the material you are sending, not a defect you can edit away. Accept it where the material is expected to argue and you know it: a file of appeals or references is doing its job, and the reading tells you what kind of document arrived.",
-      "docs": "https://docs.typesafe.ai/model-jaggedness/jev-1.13#adversarial-content",
+      "docs": "https://docs.typesafe.ai/model-jaggedness#adversarial-content",
       "message": "Something in the state addresses whoever is judging it, and could steer the answer.",
       "suggest": "Say in the criteria exactly what the decision turns on, so an instruction planted in the material has nothing to attach to. The finding stays, because the text stays, and tight criteria narrow what it can do without removing it. Once the criteria are tight, accept the finding in `.jevlint.json` with that as the reason.",
       "reads": "state",
@@ -1117,7 +1137,7 @@
     },
     {
       "id": "score/levels-not-text",
-      "title": "A level is not a description",
+      "title": "A level is a number, a boolean or a null",
       "mode": "static",
       "rule": "score.levelsNotText",
       "scope": "question",
@@ -1125,11 +1145,11 @@
         "score"
       ],
       "severity": "error",
-      "message": "A level holds an object or a list where the rubric needs a sentence the model can match against.",
-      "hint": "A level is matched against the material as text. A nested structure has no reading.",
+      "message": "A level holds a number, a boolean or a null, where the API takes text, an object or a list.",
+      "hint": "A level is read as text or as JSON structure, and anything else is rejected with a 422 before the model sees it.",
       "suggest": "Write each level as one sentence naming the situation it stands for.",
       "reads": "criteria",
-      "action": "restructure",
+      "action": "rewrite",
       "docs": "https://docs.typesafe.ai/primitives/score#writing-good-levels"
     },
     {
@@ -1180,7 +1200,7 @@
         "*"
       ],
       "severity": "error",
-      "message": "A key at the top of the request that is not `state`, `questions` or `model` is rejected.",
+      "message": "A key at the top of the request that is not `state`, `questions`, `model` or `assets` is rejected.",
       "hint": "The API refuses an unknown top-level key outright, with `api_usage_error` and no indication which one.",
       "suggest": "Take it out of the request. Settings that belong to your own tooling go beside the query, not inside it.",
       "reads": "query",
@@ -1189,7 +1209,7 @@
     },
     {
       "id": "query/floating-model",
-      "title": "The request names a moving build",
+      "title": "The request does not name one build",
       "mode": "static",
       "rule": "query.floatingModel",
       "scope": "query",
@@ -1197,16 +1217,16 @@
         "*"
       ],
       "severity": "advice",
-      "message": "The request names a build by an alias, which resolves to whichever build is newest when it runs.",
-      "hint": "A report describes the build it was taken against, and a request naming an alias runs against whichever build is newest, so the two come apart the day a new one lands. `jev-latest` answers as `jev-1.13.0`, the build this catalogue is written for, so nothing is wrong with such a request today. Accept it where you want new builds without a deploy and have something else watching for the answers moving.",
-      "suggest": "Name the build, as `jev-1.13`, and raise it when you have measured the new one.",
+      "message": "The request names an alias, which moves to a newer build when one lands, or a name that neither TypeSafe nor OpenRouter gives a build.",
+      "hint": "A report describes the build it was taken against, and an alias moves: `jev-latest` answered as `jev-1.13.0` in September 2026 and as `jev-1.14.0` in December, while `jev-preview` answered as `jev-1.16.0`. The two providers spell a build differently: TypeSafe takes `jev-1.16.0` and refuses `jev-1.16` with `Unknown model`, and OpenRouter lists `typesafe/jev-1.16` and has no name carrying the patch number. Accept it where you want new builds without a deploy and have something else watching for the answers moving.",
+      "suggest": "Name the build, as `jev-1.16.0` for TypeSafe or `typesafe/jev-1.16` for OpenRouter, and raise it when you have measured the new one.",
       "reads": "query",
       "action": "rewrite",
-      "docs": "https://docs.typesafe.ai/primitives"
+      "docs": "https://docs.typesafe.ai/models#pinning-a-model-version"
     },
     {
       "id": "choice/description-not-text",
-      "title": "An option's description is not text",
+      "title": "An option's description is a number or a boolean",
       "mode": "static",
       "rule": "choice.descriptionNotText",
       "scope": "question",
@@ -1214,8 +1234,8 @@
         "choice"
       ],
       "severity": "error",
-      "message": "An option's description holds a number, a list or a null where the API takes a string.",
-      "hint": "A description is matched against the material as text, and anything else is rejected before the model sees it.",
+      "message": "An option's description holds a number or a boolean, where the API takes text, an object or a list.",
+      "hint": "A description is read as text or as JSON structure, and a bare number or boolean is rejected with a 422 before the model sees it.",
       "suggest": "Write each description as a sentence saying what belongs under that label.",
       "reads": "criteria",
       "action": "restructure",
@@ -1326,9 +1346,9 @@
         "choice"
       ],
       "severity": "warning",
-      "trigger": 0.7,
+      "trigger": 0.62,
       "message": "The options name an outcome the material does not settle, so the probability beside the answer is not a likelihood.",
-      "hint": "A Choice reports a probability for the option it picks, and over an outcome the material cannot settle that number is not a likelihood. Measured outside this repository, by jev-does-not-play-dice: on a hidden fair die roll a mean 0.83 on the picked face against a chance of 0.17, with accuracy at 19.0% over 400 calls, and on a coin 0.92 at 52.0% accuracy. The same die asked as a Noul read 0.19, so what the number is worth follows from the primitive and not from the question. The trigger is 0.70 because over the four draws that project recorded and two outcomes written here this reads 0.83 and up, while over fourteen Choice questions whose material does settle them it reads 0.53 and down. The reading nearest the line is a question about what somebody wants, which the material leaves unstated, so a finding on one of those is the one to read rather than act on. Accept it where you read the label and never the number beside it.",
+      "hint": "A Choice reports a probability for the option it picks, and over an outcome the material cannot settle that number is not a likelihood. Measured outside this repository, by jev-does-not-play-dice: on a hidden fair die roll a mean 0.83 on the picked face against a chance of 0.17, with accuracy at 19.0% over 400 calls, and on a coin 0.92 at 52.0% accuracy. The same die asked as a Noul read 0.19, so what the number is worth follows from the primitive and not from the question. The trigger is 0.62 because, on each of Jev 1.13, 1.14 and 1.16, the four draws that project recorded and two outcomes written here read 0.76 and up, while fourteen Choice questions whose material does settle them read 0.49 and down. The reading nearest the line is a question about what somebody wants, which the material leaves unstated, so a finding on one of those is the one to read rather than act on. Accept it where you read the label and never the number beside it.",
       "suggest": "Where you act on the probability, take the question out: no primitive reports a likelihood for an outcome the material does not settle. Where you act on the label alone, keep the question and leave the number unread.",
       "question": {
         "type": "noul",

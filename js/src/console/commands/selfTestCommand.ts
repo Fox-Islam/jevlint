@@ -53,15 +53,25 @@ export class SelfTestCommand {
             }));
         }
 
-        const scores = await new SelfTest(catalogue, ClientFactory.make(
+        const selfTest = new SelfTest(catalogue, ClientFactory.make(
             args.value('model'),
             args.flag('openrouter'),
-        )).run(only);
+        ));
+        const scores = await selfTest.run(only);
 
         if (args.value('format') === 'json') {
             output.line(Json.encode(scores.map((score) => score.toObject())));
         } else {
             output.write(new SelfTestFormatter(output.colour()).format(scores));
+        }
+
+        // `errored` in the table says a call was lost and not why. An expired key
+        // fails every one of them with the same sentence.
+        if (selfTest.failures.length > 0) {
+            output.error(Text.of('self_test.calls_failed', {
+                count: selfTest.failures.length,
+                detail: selfTest.failures[0] ?? '',
+            }));
         }
 
         // A model check with no fixture is scored by nothing and would leave the

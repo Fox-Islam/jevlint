@@ -23,7 +23,7 @@ from .support import Env
 from .text import Text
 from .typesafe import Client
 
-_PINNED_BUILD = re.compile(r'^jev-(\d+(?:\.\d+)*)$')
+_PINNED_BUILD = re.compile(r'^(?:typesafe/)?jev-(\d+(?:\.\d+)*)$')
 
 
 class ClientFactory:
@@ -272,20 +272,25 @@ class Linter:
         """
         named = None if query.model is None else _PINNED_BUILD.match(query.model)
 
-        if named is None or named.group(1) == self._settings.catalogue.jev:
+        if named is None:
             return
 
-        # `--jev` only takes a version the catalogue covers, and a build id
-        # carrying a patch number - `jev-1.13.0` is what the API answers for
-        # `jev-latest` - is not one, so telling every reader to pass it sent half
-        # of them to a flag that refuses the value they would pass.
-        covered = named.group(1) in self._settings.catalogue.versions
+        # The catalogue is versioned by the first two parts, so `jev-1.16.0` and
+        # OpenRouter's `typesafe/jev-1.16` are both checked by the rules for 1.16.
+        version = '.'.join(named.group(1).split('.')[:2])
+
+        if version == self._settings.catalogue.jev:
+            return
+
+        # `--jev` only takes a version the catalogue covers, so a reader is not
+        # sent to a flag that refuses the value they would pass.
+        covered = version in self._settings.catalogue.versions
 
         about = {
             'source': query.source,
             'model': query.model or '',
             'jev': self._settings.catalogue.jev,
-            'named': named.group(1),
+            'named': version,
         }
 
         report.note(

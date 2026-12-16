@@ -99,8 +99,19 @@ final class ModelLinter
         $this->questionCount = count($query->questions);
         $asked = [];
         $unreadable = [];
+        $boxes = [];
+
+        // Where the state names an image, all a check would be shown is the
+        // placeholder, and it would judge the query on that.
+        $readsState = $this->checkState && ! $query->hasAssets();
 
         foreach ($query->questions as $question) {
+            if ($question->isBox()) {
+                $boxes[] = $question->id;
+
+                continue;
+            }
+
             // Nothing here can read a question whose type is not one Jev answers
             // or whose instruction is blank. Skipping it in silence left a report
             // that could not be told from one where every check ran.
@@ -113,7 +124,7 @@ final class ModelLinter
             $asked[] = $question->id;
             $this->askAboutQuestion($question, $report);
 
-            if ($this->checkState && $query->hasState()) {
+            if ($readsState && $query->hasState()) {
                 $this->askAboutState($query, $question, $report);
             }
         }
@@ -123,6 +134,13 @@ final class ModelLinter
                 'ids' => implode(', ', $unreadable),
                 'count' => count($unreadable),
             ]), count($this->catalogue->modelChecks('question')) * count($unreadable));
+        }
+
+        if ($boxes !== []) {
+            $report->skipped(Text::of('skipped.box_questions', [
+                'ids' => implode(', ', $boxes),
+                'count' => count($boxes),
+            ]), count($this->catalogue->modelChecks('question')) * count($boxes));
         }
 
         // A check that asks whether a field serves the query cannot answer it
@@ -139,10 +157,10 @@ final class ModelLinter
 
         $this->reportFields($asked, $report);
 
-        if ($this->checkState && $query->hasState()) {
+        if ($readsState && $query->hasState()) {
             $this->askAboutStateAlone($query, $report);
         } elseif ($this->checkState) {
-            // A query with no state leaves every state-scoped check out. The only
+            // A query with no state, or one whose state names images, leaves every state-scoped check out. The only
             // other sign is a `state/missing` finding, which `--min=warning`
             // filters away.
             $stateScoped = array_values(array_filter(
@@ -155,7 +173,9 @@ final class ModelLinter
             }
 
             if ($stateScoped !== []) {
-                $report->skipped(Text::of('skipped.no_state', ['count' => count($stateScoped)]), count($stateScoped));
+                $report->skipped($query->hasState()
+                    ? Text::of('skipped.state_has_images', ['count' => count($stateScoped)])
+                    : Text::of('skipped.no_state', ['count' => count($stateScoped)]), count($stateScoped));
             }
         }
 

@@ -140,14 +140,14 @@ low on its broken one, which is the `inverted` verdict, and the run fails.
 
 | Failure mode | Checks |
 | --- | --- |
-| [Literal reading](https://docs.typesafe.ai/model-jaggedness/jev-1.13#literal-reading) | `question/undefined-boundary`, `question/unsettled-case` |
-| [Math and numbers](https://docs.typesafe.ai/model-jaggedness/jev-1.13#math-and-numbers) | `question/arithmetic`, `question/numeric-representation` |
-| [Date and time](https://docs.typesafe.ai/model-jaggedness/jev-1.13#date-and-time-comparison) | `question/date-comparison` |
-| [Indirection](https://docs.typesafe.ai/model-jaggedness/jev-1.13#indirection) | `question/indirection`, `question/double-negative` |
-| [Large state](https://docs.typesafe.ai/model-jaggedness/jev-1.13#large-state-full-of-irrelevant-detail) | `state/irrelevant-field` |
-| [Adversarial content](https://docs.typesafe.ai/model-jaggedness/jev-1.13#adversarial-content) | `state/adversarial-content` |
-| [Contradictory criteria](https://docs.typesafe.ai/model-jaggedness/jev-1.13#contradictory-instructions-and-criteria) | `question/criteria-contradiction`, `question/criteria-off-topic`, `noul/negated-phrasing` |
-| [Generation](https://docs.typesafe.ai/model-jaggedness/jev-1.13#generation) | `question/generation` |
+| [Literal reading](https://docs.typesafe.ai/model-jaggedness#literal-reading) | `question/undefined-boundary`, `question/unsettled-case` |
+| [Math and numbers](https://docs.typesafe.ai/model-jaggedness#math-and-numbers) | `question/arithmetic`, `question/numeric-representation` |
+| [Date and time](https://docs.typesafe.ai/model-jaggedness#date-and-time-comparison) | `question/date-comparison` |
+| [Indirection](https://docs.typesafe.ai/model-jaggedness#indirection) | `question/indirection`, `question/double-negative` |
+| [Large state](https://docs.typesafe.ai/model-jaggedness#large-state-full-of-irrelevant-detail) | `state/irrelevant-field` |
+| [Adversarial content](https://docs.typesafe.ai/model-jaggedness#adversarial-content) | `state/adversarial-content` |
+| [Contradictory criteria](https://docs.typesafe.ai/model-jaggedness#contradictory-instructions-and-criteria) | `question/criteria-contradiction`, `question/criteria-off-topic`, `noul/negated-phrasing` |
+| [Generation](https://docs.typesafe.ai/model-jaggedness#generation) | `question/generation` |
 | [One snap judgment per question](https://docs.typesafe.ai/primitives#ask-for-one-snap-judgment-per-question) | `question/compound-judgment`, `score/multi-dimension` |
 | [Writing good levels](https://docs.typesafe.ai/primitives/score#writing-good-levels) | `score/degree-levels`, `score/overlapping-levels` |
 | [Choosing a question type](https://docs.typesafe.ai/primitives#choose-a-question-type) | `choice/overlapping-options`, `question/type-mismatch` |
@@ -384,7 +384,7 @@ jevlint check query.json --all                    # also show the checks that ra
 jevlint check query.json --show-accepted          # and the ones your config accepts
 jevlint check query.json --brief                  # one line per finding
 jevlint check query.json --format=json            # the report as JSON
-jevlint check query.json --jev=1.13               # the rules written for that Jev build
+jevlint check query.json --jev=1.16               # the rules written for that Jev build
 jevlint --version                                 # the tool and the catalogue it loads
 jevlint probe query.json --strict                 # fail when a rewrite moves an answer
 ```
@@ -395,7 +395,7 @@ An unknown option or an unknown `--min` value is an error, not a shrug: a mistyp
 one that works produce reports of the same shape.
 
 Every `check` report carries the catalogue that produced it, as `catalogue v1 <fingerprint>
-for jev-1.13`. The fingerprint is a hash of the whole catalogue file, so two reports can be
+for jev-1.16`. The fingerprint is a hash of the whole catalogue file, so two reports can be
 compared and an edited rule set is visible instead of inferred. It moves when a hint is reworded
 too, which is a difference that changes no finding: `jevlint --version --format=json` also
 carries `asked`, a digest over what the checks put to Jev, and that is the one to compare when
@@ -408,19 +408,24 @@ checks, so its output carries no catalogue.
 ## Which Jev build the rules are for
 
 A defect belongs to a build, so the checks are versioned with Jev. Every run resolves one
-version: `--jev`, then `jev` in the config, then `latest`. `jevlint --version` lists what the
-catalogue covers, and a version it holds nothing for is refused.
+version: `--jev`, then `jev` in the config, then `latest`. The catalogue covers 1.13, 1.14 and
+1.16, and a version it holds nothing for is refused.
 
 ```sh
-jevlint check query.json --jev=1.13   # the rules written for that build
+jevlint check query.json --jev=1.16   # the rules written for that build
 ```
 
 ```json
-{ "jev": "1.13" }
+{ "jev": "1.16" }
 ```
 
-A query pinning its own build with `"model": "jev-1.13"` gets a note where the run resolved a
-different one. The pin does not change the version. [docs/output.md](docs/output.md) has the
+A query pinning its own build with `"model": "jev-1.16.0"` gets a note where the run resolved a
+different one. The pin does not change the version.
+
+`latest` is the newest version the catalogue covers, which is not always what `jev-latest`
+answers as: on 2026-12-16 that was `jev-1.14.0`, and 1.16 answered to `jev-preview`. The checks
+are asked through `jev-latest` unless `--model=jev-1.16.0` pins them, or
+`--openrouter --model=typesafe/jev-1.16` through OpenRouter. [docs/output.md](docs/output.md) has the
 rest: what a skipped note carries, and how `since` and `until` narrow a check to a range.
 
 ## Accepting a finding

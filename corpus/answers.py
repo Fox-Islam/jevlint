@@ -36,9 +36,12 @@ RETRIES = 4
 
 
 def ask(api_key, state, qid, question):
-    """One question against one state, as the raw answer the API returns."""
+    """One question against one state, as the raw answer the API returns.
+
+    `TYPESAFE_DEFAULT_MODEL` pins the build, as it does for the SDKs.
+    """
     asked = {k: v for k, v in question.items() if k in ('type', 'instructions', 'criteria')}
-    body = json.dumps({'state': state, 'model': 'jev-latest', 'questions': {qid: asked}}).encode()
+    body = json.dumps({'state': state, 'model': os.environ.get('TYPESAFE_DEFAULT_MODEL') or 'jev-latest', 'questions': {qid: asked}}).encode()
     # The endpoint refuses urllib's own User-Agent with a 403, which reads as a
     # rejected key and is not one.
     request = urllib.request.Request(
